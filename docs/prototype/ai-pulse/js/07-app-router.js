@@ -30,7 +30,7 @@ function updateSideStatus() {
 const WX_NAV_TITLES = {
   feed: "小方格 AI · 热点情报",
   lab: "AI 动态图解馆",
-  playbook: "对话造项目 · 二级域名建站",
+  playbook: "造项目",
   models: "全球大模型实时比价库",
   me: "我的在线应用与作品库"
 };
@@ -68,7 +68,8 @@ document.getElementById("modelsSubNav").addEventListener("click", e => {
   if (btn) switchModelsSubView(btn.dataset.msub);
 });
 
-document.getElementById("playbookSubNav").addEventListener("click", e => {
+const playbookSubNavEl = document.getElementById("playbookSubNav");
+if (playbookSubNavEl) playbookSubNavEl.addEventListener("click", e => {
   const btn = e.target.closest("[data-psub]");
   if (btn) switchPlaybookSubView(btn.dataset.psub);
 });
@@ -514,36 +515,23 @@ document.addEventListener("click", e => {
   }
 
   const newsTrigger = e.target.closest("[data-open-news]");
-  if (newsTrigger) {
+  if (newsTrigger && !e.target.closest("[data-toggle-save]")) {
     const item = ACTIVE_NEWS_FEED.find(n => n.id === newsTrigger.dataset.openNews);
     if (!item) return;
     const isSaved = state.bookmarks.has(item.id);
-    const isSub = state.vendorSubs[item.vendorKey];
+    const summary = typeof getNewsSummary === "function" ? getNewsSummary(item) : "";
+    const hasModel = item.relModelId && getModelById(item.relModelId);
     openSheet(`
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-        <span class="badge ${item.signalCls}">${esc(item.vendor)}</span>
-        <div style="display:flex;gap:6px;">
-          <button class="mini-tag ${isSub ? "active" : ""}" data-sheet-vsub="${esc(item.vendorKey)}" type="button">${isSub ? "🔔 已订提醒" : "+ 订阅相关方"}</button>
-          <button class="mini-tag ${isSaved ? "active" : ""}" data-toggle-save="${esc(item.id)}" type="button">${isSaved ? "★ 已藏" : "☆ 收藏"}</button>
-        </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <span style="font-size:11px;font-weight:650;color:var(--ink-3);">${esc(item.vendor)}${item.lang === "en" ? " · 英文原文" : ""}</span>
+        <button class="mini-tag ${isSaved ? "active" : ""}" data-toggle-save="${esc(item.id)}" type="button">${isSaved ? "★ 已收藏" : "☆ 收藏"}</button>
       </div>
-      <h3 style="font-size:15px;margin-top:8px;line-height:1.36;">${esc(item.title)}</h3>
-      <div class="detail-block"><h4>热点信源与含金量</h4><p style="color:var(--emerald);font-weight:700">${esc(item.hypeScore)}</p></div>
-      <div class="detail-block">
-        <h4>中文导读 对比 原始快讯摘要</h4>
-        <p>${esc(item.plainBody)}</p>
-        <p style="margin-top:5px;font-family:var(--font-mono);font-size:10.6px;color:var(--ink-3);word-break:break-word;">${esc(item.rawBody)}</p>
-      </div>
-      <div class="detail-block"><h4>延伸价值与行动建议</h4><p>${esc(item.impact)}</p></div>
-      ${item.link ? `
-        <div style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:7px;margin-top:9px;">
-          <button class="btn-block" style="margin-top:0;background:var(--cyan);" type="button" data-wx-copy-link="${esc(item.link)}">📋 复制原文链接 (小程序合规)</button>
-          <a href="${esc(item.link)}" target="_blank" rel="noopener noreferrer" class="btn-block" style="margin-top:0;display:grid;place-items:center;text-decoration:none;background:var(--bg-elevated);color:var(--ink-1);border:1px solid var(--line-mid);font-size:11.5px;">浏览器打开 ↗</a>
-        </div>
-      ` : ""}
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
-        <button class="btn-block" style="margin-top:0;background:var(--emerald)" type="button" data-open-model="${esc(item.relModelId)}">查看关联模型规格</button>
-        <button class="btn-block" style="margin-top:0;" type="button" data-quick-lab="${esc(item.relLab)}">看对应原理动画</button>
+      <h3 style="font-size:16px;margin-top:8px;line-height:1.4;">${esc(item.title)}</h3>
+      ${summary ? `<p style="font-size:13px;color:var(--ink-2);line-height:1.6;margin-top:8px;">${esc(summary)}</p>` : ""}
+      ${item.impact ? `<div class="detail-block"><h4>为什么值得关注</h4><p>${esc(item.impact)}</p></div>` : ""}
+      <div style="display:grid;grid-template-columns:${hasModel ? "1fr 1fr" : "1fr"};gap:8px;margin-top:12px;">
+        ${item.link ? `<button class="btn-block" style="margin-top:0;" type="button" data-wx-copy-link="${esc(item.link)}">复制原文链接</button>` : ""}
+        ${hasModel ? `<button class="btn-block" style="margin-top:0;background:var(--emerald)" type="button" data-open-model="${esc(item.relModelId)}">${esc(item.relModelText || "查看模型参数")}</button>` : ""}
       </div>
     `);
     return;
@@ -554,7 +542,9 @@ document.addEventListener("click", e => {
     const id = saveBtn.dataset.toggleSave;
     if (state.bookmarks.has(id)) { state.bookmarks.delete(id); saveBtn.classList.remove("active"); saveBtn.textContent = "☆ 收藏"; }
     else { state.bookmarks.add(id); saveBtn.classList.add("active"); saveBtn.textContent = "★ 已藏"; showToast("已收藏至「我的」追踪台"); }
-    renderNewsFeed(); renderMeTab(); persistVaultToStorage(); return;
+    renderNewsFeed(); renderMeTab(); persistVaultToStorage();
+    if (saveBtn.closest("#modalSheet")) { saveBtn.classList.toggle("active", state.bookmarks.has(id)); saveBtn.textContent = state.bookmarks.has(id) ? "★ 已收藏" : "☆ 收藏"; }
+    return;
   }
 
   const sheetVsubBtn = e.target.closest("[data-sheet-vsub]");
@@ -649,7 +639,8 @@ document.getElementById("appSearchForm").addEventListener("submit", e => {
   }
 });
 
-document.getElementById("voiceSwitch").addEventListener("click", e => {
+const voiceSwitchEl = document.getElementById("voiceSwitch");
+if (voiceSwitchEl) voiceSwitchEl.addEventListener("click", e => {
   const btn = e.target.closest("[data-voice]");
   if (!btn) return;
   state.voiceMode = btn.dataset.voice;

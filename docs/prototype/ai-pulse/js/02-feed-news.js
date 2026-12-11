@@ -165,33 +165,46 @@ function formatRelTime(dateInput) {
   return new Date(ts).toISOString().slice(5, 10);
 }
 
-function inferNewsConnections(titleAndText) {
-  const low = String(titleAndText || "").toLowerCase();
-  let relLab = "thinking", relLabText = "体验：思考等级动画";
-  let relModelId = "gpt-6.2-astra", relModelText = "关联旗舰规格";
-  let vendorKey = "openai", topicZh = "AI 产业与技术前沿";
-
-  if (/mcp|a2a|agent|智能体|助理|assistant|tool|workflow/.test(low)) {
-    relLab = "protocol"; relLabText = "动画：MCP与Agent协作"; topicZh = "智能体(Agent)与自动化";
-  } else if (/image|video|audio|voice|svg|图|视频|语音|眼镜|硬件|vision/.test(low)) {
-    relLab = "modality:video"; relLabText = "动画：四模态生成原理"; topicZh = "多模态与智能硬件";
-  } else if (/open source|github|开源|qwen|llama|deepseek|本地/.test(low)) {
-    relLab = "moe"; relLabText = "动画：开源MoE省钱架构"; topicZh = "开源生态与普惠算力";
+/* 只在「标题里明确点名了某个模型」时才给出模型参数入口；猜不准就不挂，绝不硬凑关联 */
+function inferNewsConnections(titleOnly) {
+  const low = String(titleOnly || "").toLowerCase();
+  let relModelId = "", relModelText = "", vendorKey = "";
+  if (/\bclaude\b/.test(low)) {
+    relModelId = "claude-opus-5.5"; relModelText = "查看 Claude 参数"; vendorKey = "anthropic";
+  } else if (/\bgemini\b/.test(low)) {
+    relModelId = "gemini-4-neon"; relModelText = "查看 Gemini 参数"; vendorKey = "google";
+  } else if (/\bgpt[-\s]?\d/.test(low)) {
+    relModelId = "gpt-6.2-astra"; relModelText = "查看 GPT 参数"; vendorKey = "openai";
+  } else if (/deepseek/.test(low)) {
+    relModelId = "deepseek-v4-pro"; relModelText = "查看 DeepSeek 参数"; vendorKey = "deepseek_cn";
+  } else if (/qwen|千问/.test(low)) {
+    relModelId = "qwen4-35b-a3b"; relModelText = "查看 Qwen 参数"; vendorKey = "deepseek_cn";
+  } else if (/anthropic/.test(low)) {
+    vendorKey = "anthropic";
+  } else if (/openai|chatgpt/.test(low)) {
+    vendorKey = "openai";
+  } else if (/google|deepmind/.test(low)) {
+    vendorKey = "google";
   }
-
-  if (/claude|anthropic/.test(low)) {
-    relModelId = "claude-opus-5.5"; relModelText = "Claude 系列规格"; vendorKey = "anthropic"; topicZh = "Anthropic / Claude 热点";
-  } else if (/gemini|google|deepmind/.test(low)) {
-    relModelId = "gemini-4-neon"; relModelText = "Gemini 系列规格"; vendorKey = "google"; topicZh = "Google AI 热点";
-  } else if (/deepseek|qwen|千问|智谱|kimi|小米|字节|豆包|国产|开源/.test(low)) {
-    relModelId = "qwen4-35b-a3b"; relModelText = "国产高性价比模型"; vendorKey = "deepseek_cn";
-  } else if (/openai|chatgpt|gpt/.test(low)) {
-    relModelId = "gpt-6.2-astra"; relModelText = "OpenAI 系列规格"; vendorKey = "openai"; topicZh = "OpenAI / ChatGPT 热点";
-  } else if (/nvidia|gpu|chip|英伟达|算力|芯片|电/.test(low)) {
-    relLab = "moe"; relLabText = "动画：为什么算力能降本"; topicZh = "AI 芯片与算力基础设施";
+  if (relModelId && typeof getModelById === "function" && !getModelById(relModelId)) {
+    relModelId = ""; relModelText = "";
   }
+  return { relModelId, relModelText, vendorKey };
+}
 
-  return { relLab, relLabText, relModelId, relModelText, vendorKey, topicZh };
+/* 清洗 RSS 摘要：去掉 :loudspeaker: 这类表情短码、重复标题与多余空白，截成两行能读完的长度 */
+function cleanNewsSummary(desc, title, maxLen) {
+  let s = String(desc || "")
+    .replace(/:[a-z0-9_+\-]+:/gi, " ")
+    .replace(/\[[^\]]{0,4}\]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const t = String(title || "").trim();
+  if (t && s.startsWith(t)) s = s.slice(t.length).trim();
+  s = s.replace(/^[【\[][^】\]]*[】\]]\s*/, "").replace(/^[：:·\s]+/, "");
+  const lim = maxLen || 90;
+  if (s.length > lim) s = s.slice(0, lim).replace(/[，,。.\s]+$/, "") + "…";
+  return s;
 }
 
 /* 六源免 Key 跨域直连：实时拉取最新国内外 AI 新闻热点、HN 高赞榜与爆火开源项目 */
@@ -229,26 +242,21 @@ async function syncLiveHotNews(manualTrigger) {
         const desc = stripHtmlTags(it.description || it.content || "");
         if (!title) return;
         if (filterAiOnly && !/AI|大模型|智能|模型|ChatGPT|Claude|OpenAI|Gemini|DeepSeek|算力|芯片|机器人|谷歌|英伟达|Agent|开源/i.test(title + " " + desc)) return;
-        const conn = inferNewsConnections(title + " " + desc);
-        const shortDesc = desc.length > 12 ? desc.slice(0, 135) + (desc.length > 135 ? "..." : "") : `来自${sourceName}的最新前沿报道，点击可查看摘要并跳转原文阅读详细内容。`;
+        const conn = inferNewsConnections(title);
         cnItems.push({
           id: `live_cn_${sourceName}_${idx}_${title.slice(0, 8)}`,
           cat: "cn_live",
           isLive: true,
+          lang: "zh",
           sourceName: sourceName,
           vendorKey: conn.vendorKey,
           vendor: `${sourceName} · ${formatRelTime(it.pubDate)}`,
-          signal: "中文实时热点",
+          signal: "",
           signalCls: "badge-coral",
           title: title,
-          plainBody: `热点导读 (${conn.topicZh})：${shortDesc}`,
-          rawBody: `[${sourceName} 原始发布时间 ${it.pubDate || "今日"}] ${shortDesc}`,
-          hypeScore: `实时媒体信源：${sourceName} · 聚焦 ${conn.topicZh}`,
-          impact: "点击下方按钮可直接跳转媒体原文阅读完整图文报道，或进入实验室通过动画理解背后的技术原理。",
+          summary: cleanNewsSummary(desc, title, 88),
           link: it.link,
           ts: Date.parse(String(it.pubDate || "").replace(" ", "T")) || (Date.now() - idx * 600000),
-          relLab: conn.relLab,
-          relLabText: conn.relLabText,
           relModelId: conn.relModelId,
           relModelText: conn.relModelText
         });
@@ -264,26 +272,22 @@ async function syncLiveHotNews(manualTrigger) {
       const j = await tcRes.value.json();
       (j.items || []).slice(0, 6).forEach((it, idx) => {
         const title = stripHtmlTags(it.title);
-        const desc = stripHtmlTags(it.description || "").slice(0, 150);
-        const conn = inferNewsConnections(title + " " + desc);
+        const desc = stripHtmlTags(it.description || "");
+        const conn = inferNewsConnections(title);
         globalItems.push({
           id: `live_tc_${idx}_${title.slice(0, 8)}`,
           cat: "global_live",
           isLive: true,
-          sourceName: "TechCrunch AI",
+          lang: "en",
+          sourceName: "TechCrunch",
           vendorKey: conn.vendorKey,
-          vendor: `TechCrunch 硅谷 · ${formatRelTime(it.pubDate)}`,
-          signal: "硅谷一手快讯",
+          vendor: `TechCrunch · ${formatRelTime(it.pubDate)}`,
+          signal: "",
           signalCls: "badge-cyan",
           title: title,
-          plainBody: `中文看点 (${conn.topicZh})：硅谷权威科技媒体 TechCrunch 最新 AI 报道。核心摘要：${desc || title}`,
-          rawBody: `[TechCrunch AI · ${it.pubDate}] ${desc}`,
-          hypeScore: `海外一线信源 · 主题归类：${conn.topicZh}`,
-          impact: "反映海外 AI 创投、头部大厂动态与商业化落地最新风向。",
+          summary: cleanNewsSummary(desc, title, 120),
           link: it.link,
           ts: Date.parse(String(it.pubDate || "").replace(" ", "T")) || (Date.now() - idx * 900000),
-          relLab: conn.relLab,
-          relLabText: conn.relLabText,
           relModelId: conn.relModelId,
           relModelText: conn.relModelText
         });
@@ -301,20 +305,16 @@ async function syncLiveHotNews(manualTrigger) {
           id: `live_hn_${h.objectID || idx}`,
           cat: "global_live",
           isLive: true,
+          lang: "en",
           sourceName: "Hacker News",
           vendorKey: conn.vendorKey,
           vendor: `Hacker News · ${formatRelTime(h.created_at_i)}`,
-          signal: `🔥 ${h.points || 30}赞 · ${h.num_comments || 0}评`,
+          signal: `HN ${h.points || 0} 赞`,
           signalCls: "badge-amber",
           title: title,
-          plainBody: `全球开发者热议 (${conn.topicZh})：当前在 Hacker News 获得 ${h.points} 位工程师高赞推荐与 ${h.num_comments || 0} 条深度技术讨论，是今日全球极客圈关注度极高的 AI 话题。`,
-          rawBody: `HN Story #${h.objectID} · Points: ${h.points} · Comments: ${h.num_comments} · URL: ${hnUrl}`,
-          hypeScore: `社区真实热度：${h.points} Upvotes / ${h.num_comments} 条极客评论`,
-          impact: "可点击直达原帖或 Hacker News 评论区查看全球一线工程师的真实实测褒贬。",
+          summary: `${h.num_comments || 0} 条讨论`,
           link: hnUrl,
           ts: (h.created_at_i ? h.created_at_i * 1000 : Date.now()),
-          relLab: conn.relLab,
-          relLabText: conn.relLabText,
           relModelId: conn.relModelId,
           relModelText: conn.relModelText
         });
@@ -325,28 +325,23 @@ async function syncLiveHotNews(manualTrigger) {
     if (ghRes.status === "fulfilled" && ghRes.value.ok) {
       const j = await ghRes.value.json();
       (j.items || []).slice(0, 5).forEach(repo => {
-        const desc = stripHtmlTags(repo.description || "近期全球开发者高频星标关注的开源 AI 工具与智能体仓库。");
-        const conn = inferNewsConnections(repo.full_name + " " + desc);
+        const desc = stripHtmlTags(repo.description || "");
         openItems.push({
           id: `live_gh_${repo.id}`,
           cat: "github_hf",
           isLive: true,
-          sourceName: "GitHub 飙升榜",
-          vendorKey: "deepseek_cn",
-          vendor: `GitHub 开源 · ${repo.language || "AI"}`,
-          signal: `⭐ ${Number(repo.stargazers_count || 0).toLocaleString()} Stars`,
+          lang: /[\u4e00-\u9fa5]/.test(desc) ? "zh" : "en",
+          sourceName: "GitHub",
+          vendorKey: "",
+          vendor: `GitHub · ${repo.language || "开源"}`,
+          signal: `⭐ ${Number(repo.stargazers_count || 0).toLocaleString()}`,
           signalCls: "badge-emerald",
-          title: `近期爆火开源项目：${repo.full_name}`,
-          plainBody: `开源新秀解读：近一个月内新诞生并迅速狂揽 ${Number(repo.stargazers_count || 0).toLocaleString()} 星标的开源 AI 项目。项目作用：${desc}`,
-          rawBody: `Repo: ${repo.full_name} · Stars: ${repo.stargazers_count} · Forks: ${repo.forks_count} · Updated: ${repo.pushed_at}`,
-          hypeScore: `GitHub 真实星标飙升 · ${Number(repo.stargazers_count || 0).toLocaleString()} Stars`,
-          impact: "开源工具可直接免费下载或参考其架构，在「实战」栏目用 5 步法复刻进你自己的项目。",
+          title: repo.full_name,
+          summary: cleanNewsSummary(desc, "", 100) || "作者未填写项目简介",
           link: repo.html_url,
           ts: Date.parse(repo.pushed_at) || Date.now(),
-          relLab: "protocol",
-          relLabText: "动画：学做AI项目与协议",
-          relModelId: conn.relModelId,
-          relModelText: conn.relModelText
+          relModelId: "",
+          relModelText: ""
         });
       });
     }
@@ -362,22 +357,18 @@ async function syncLiveHotNews(manualTrigger) {
           id: `live_hf_${pid}`,
           cat: "github_hf",
           isLive: true,
-          sourceName: "HuggingFace 热门论文",
-          vendorKey: "openai",
-          vendor: `HF Daily Papers · ${formatRelTime(p.publishedAt)}`,
-          signal: `📄 论文热榜 ▲${upvotes}`,
+          lang: "en",
+          sourceName: "HF 论文",
+          vendorKey: "",
+          vendor: `Hugging Face 论文 · ${formatRelTime(p.publishedAt)}`,
+          signal: `论文 ▲${upvotes}`,
           signalCls: "badge-cyan",
           title: title,
-          plainBody: `前沿科研风向 (▲${upvotes} 推荐)：Hugging Face 今日社区高票入选论文。核心突破摘要：${aiSum}`,
-          rawBody: `Hugging Face Paper ID: ${pid} · Published: ${p.publishedAt} · Summary: ${aiSum}`,
-          hypeScore: `Hugging Face 每日精选论文 · 社区投票 ▲${upvotes}`,
-          impact: "预示未来 3~6 个月新一代大模型在记忆机制、推理效率或多模态上的演进方向。",
+          summary: cleanNewsSummary(aiSum, title, 120),
           link: `https://huggingface.co/papers/${pid}`,
           ts: Date.parse(p.publishedAt) || Date.now(),
-          relLab: "thinking",
-          relLabText: "动画：思考推理底层原理",
-          relModelId: "deepseek-v4-pro",
-          relModelText: "开源推理模型规格"
+          relModelId: "",
+          relModelText: ""
         });
       });
     }
@@ -396,7 +387,7 @@ async function syncLiveHotNews(manualTrigger) {
         if (openItems[i]) interleavedLive.push(openItems[i]);
       }
 
-      const curatedTagged = NEWS_DATA.map(x => ({ ...x, cat: "curated" }));
+      const curatedTagged = NEWS_DATA.map(x => ({ ...x, cat: "curated", lang: "zh" }));
       ACTIVE_NEWS_FEED = [...interleavedLive, ...curatedTagged];
 
       // 自动用刚拉取回来的真实今日头条更新顶部「实时 AI 热点速览简报」！
@@ -404,7 +395,7 @@ async function syncLiveHotNews(manualTrigger) {
         LIVE_DIGEST_DATA.cn_hot = cnItems.slice(0, 3).map(x => `[${x.sourceName}] ${x.title}`);
       }
       if (globalItems.length >= 2) {
-        LIVE_DIGEST_DATA.global_hot = globalItems.slice(0, 3).map(x => `[${x.sourceName} · ${x.signal}] ${x.title}`);
+        LIVE_DIGEST_DATA.global_hot = globalItems.slice(0, 3).map(x => `[${x.signal || x.sourceName}] ${x.title}`);
       }
       if (openItems.length >= 2) {
         LIVE_DIGEST_DATA.open_hot = openItems.slice(0, 3).map(x => `[${x.signal}] ${x.title}`);
@@ -475,31 +466,33 @@ function renderNewsFeed() {
     if (state.newsCat === "curated") return Boolean(n.isCurated);
     return n.cat === state.newsCat;
   });
-  document.getElementById("newsFeedContainer").innerHTML = list.slice(0, 32).map((n, idx) => {
+  document.getElementById("newsFeedContainer").innerHTML = list.slice(0, 32).map(n => {
     const saved = state.bookmarks.has(n.id);
+    const summary = getNewsSummary(n);
+    const hasModel = n.relModelId && getModelById(n.relModelId);
     return `
-      <article class="card news-card ${idx === 0 ? "lead" : ""}">
-        <div class="card-interactive" data-open-news="${esc(n.id)}">
-          <div class="nc-top">
-            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
-              <span class="badge ${n.signalCls}">${esc(n.signal)}</span>
-              <span style="font-size:11px;font-weight:700;color:var(--ink-2)">${esc(n.vendor)}</span>
-            </div>
-            <span class="tabular" style="font-size:10px;color:var(--amber);font-weight:700;">${saved ? "★已藏" : (n.isLive ? "● LIVE" : "")}</span>
-          </div>
-          <h3 class="nc-title">${esc(n.title)}</h3>
-          <div class="nc-body">${esc(state.voiceMode === "plain" ? n.plainBody : n.rawBody)}</div>
+      <article class="card news-card news-card-clean" data-open-news="${esc(n.id)}">
+        <div class="ncc-meta">
+          <span class="ncc-source">${esc(n.vendor)}</span>
+          ${n.lang === "en" ? `<span class="ncc-lang">英文</span>` : ""}
         </div>
-        <div class="nc-links-row">
-          <div style="display:flex;gap:5px;flex-wrap:wrap;">
-            <button class="context-jump-chip" type="button" data-quick-lab="${esc(n.relLab)}">● ${esc(n.relLabText)}</button>
-            <button class="context-jump-chip model-ref" type="button" data-open-model="${esc(n.relModelId)}">↗ ${esc(n.relModelText)}</button>
+        <h3 class="ncc-title">${esc(n.title)}</h3>
+        ${summary ? `<p class="ncc-summary">${esc(summary)}</p>` : ""}
+        <div class="ncc-foot">
+          ${n.isLive ? `<span class="ncc-signal">${esc(n.signal || "")}</span>` : `<span class="ncc-signal ncc-signal-curated">编辑精选</span>`}
+          <div class="ncc-actions">
+            ${hasModel ? `<button class="ncc-btn" type="button" data-open-model="${esc(n.relModelId)}">${esc(n.relModelText || "查看模型参数")}</button>` : ""}
+            <button class="ncc-btn ${saved ? "on" : ""}" type="button" data-toggle-save="${esc(n.id)}">${saved ? "★ 已收藏" : "☆ 收藏"}</button>
           </div>
-          <button class="section-link" type="button" data-open-news="${esc(n.id)}">${n.link ? "详情/原文 →" : "拆解 →"}</button>
         </div>
       </article>
     `;
   }).join("");
+}
+
+function getNewsSummary(n) {
+  if (n.summary !== undefined) return n.summary;
+  return String(n.plainBody || "").replace(/^说人话[：:]\s*/, "");
 }
 
 /* 全球主流 AI 工具官方公开定价与汇率换算参考（符合微信小程序过审客观表述规范） */

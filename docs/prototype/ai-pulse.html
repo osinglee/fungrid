@@ -214,18 +214,6 @@
                 <ul class="digest-bullets" id="digestBulletList"></ul>
               </section>
 
-              <!-- 阅读视角切换 -->
-              <div class="demystify-bar">
-                <div class="demystify-left">
-                  <span style="color:var(--amber)">⚡</span>
-                  <span>热点阅读视角：</span>
-                </div>
-                <div class="mode-pill-switch" id="voiceSwitch">
-                  <button class="mps-btn active" data-voice="plain" type="button">中文导读·说人话</button>
-                  <button class="mps-btn" data-voice="raw" type="button">媒体原版摘要</button>
-                </div>
-              </div>
-
               <div class="h-scroll-tags" id="newsCategoryBar">
                 <button class="mini-tag active" data-ncat="all" type="button" id="newsAllCountTab">全部实时热点</button>
                 <button class="mini-tag" data-ncat="cn_live" type="button">🇨🇳 中文 AI 媒体</button>
@@ -484,35 +472,38 @@
 
             <!-- ==================== TAB 3: 造项目（主舞台：直连 code.clawdrouter.com 对话生成二级域名应用 + 拆解与管项目锦囊） ==================== -->
             <div class="tab-view" id="view-playbook">
-              <header class="page-hero-mini">
-                <h1>对话造项目与管理锦囊</h1>
-                <p>像聊天一样直连 code.clawdrouter.com 生成二级域名应用，附拆解与防失忆技巧</p>
-              </header>
-
-              <div class="seg-bar" id="playbookSubNav" data-hotspot>
-                <button class="seg-btn active" data-psub="clawd" type="button">🚀 对话建站</button>
-                <button class="seg-btn" data-psub="build" type="button">5步学拆解</button>
-                <button class="seg-btn" data-psub="manage" type="button">AI管项目</button>
-                <button class="seg-btn" data-psub="kit" type="button">神提问锦囊</button>
-              </div>
-
-              <!-- 子视图 0（默认主舞台）：直连 Xmind Code (code.clawdrouter.com) 对话创建并生成二级域名在线应用 -->
+              <!-- 项目列表：像聊天记录一样，点进去就是跟 AI 聊需求的对话 -->
               <div class="subview-pane active" id="psub-clawd">
-                <div id="clawdRealProjectLabSection">
-                  <section class="clawd-workbench-card" id="clawdWorkbenchMount" data-hotspot></section>
+                <div class="pj-head">
+                  <h1>造项目</h1>
+                  <p>跟 AI 聊清楚需求，它把应用做出来并发布上线</p>
+                </div>
 
-                  <div class="section-head" style="margin-top:10px;">
-                    <h2>
-                      <span>项目广场 · 已上线真实二级域名应用</span>
-                    </h2>
-                    <span style="font-size:10.2px;color:var(--ink-3);" id="clawdShowcaseSyncLabel">线上真实二级域名案例</span>
+                <form class="pj-starter" id="pjStarterForm" data-hotspot>
+                  <textarea id="pjStarterInput" rows="2" placeholder="想做个什么？一句话说给 AI"></textarea>
+                  <div class="pj-starter-foot">
+                    <span class="pj-starter-tip">试试：</span>
+                    <button class="pj-send" type="submit" aria-label="开始聊">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                    </button>
                   </div>
-                  <div class="clawd-showcase-rail" id="clawdLiveShowcaseRail"></div>
+                  <div class="pj-hints" id="pjStarterHints"></div>
+                </form>
+
+                <div class="pj-section-title"><span>我的项目</span><span id="pjCount"></span></div>
+                <div class="pj-list" id="pjList"></div>
+
+                <div class="pj-section-title" style="margin-top:16px;"><span>第一次做项目？先看看</span></div>
+                <div class="pj-tips">
+                  <button type="button" data-pj-tip="build"><span>怎么把需求说清楚</span><em>›</em></button>
+                  <button type="button" data-pj-tip="manage"><span>项目大了怎么管</span><em>›</em></button>
+                  <button type="button" data-pj-tip="kit"><span>怎么提问 AI 更开窍</span><em>›</em></button>
                 </div>
               </div>
 
               <!-- 子视图 1：全 SVG 动画交互 · 如何用 AI 从 0 到 1 开发一个完整项目 -->
               <div class="subview-pane" id="psub-build">
+                <button class="pj-back" type="button" data-pj-back="1">‹ 返回项目</button>
                 <section class="card" style="padding:11px 12px;" data-hotspot>
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                     <strong style="font-size:12.8px;">选一个你想让 AI 做的项目：</strong>
@@ -563,6 +554,7 @@
 
               <!-- 子视图 2：全 SVG 动画交互 · 如何用 AI 管理项目（切积木拆单 · 防失忆交接本 · 红绿灯放行） -->
               <div class="subview-pane" id="psub-manage">
+                <button class="pj-back" type="button" data-pj-back="1">‹ 返回项目</button>
                 <!-- 动画 1：AI 切蛋糕拆单机 -->
                 <section class="card" style="padding:11px 12px;margin-bottom:10px;" data-hotspot>
                   <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -602,6 +594,7 @@
 
               <!-- 子视图 3：立刻把 AI 用起来 · 烂提问变神提问改装台 + 按事找AI罗盘 + 成本图解 -->
               <div class="subview-pane" id="psub-kit">
+                <button class="pj-back" type="button" data-pj-back="1">‹ 返回项目</button>
                 <!-- 新增：烂提问 -> 神提问 互动动画改装台 -->
                 <section class="card" style="padding:11px 12px;margin-bottom:10px;" data-hotspot>
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
@@ -891,6 +884,30 @@
             </div>
 
           </div>
+
+          <!-- ==================== 造项目 · 对话页（覆盖底部导航，和微信聊天页一样） ==================== -->
+          <section class="pj-chat-page" id="pjChatPage" aria-label="项目对话">
+            <header class="pj-chat-head">
+              <button class="pj-icon-btn" id="pjChatBackBtn" type="button" aria-label="返回">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <div class="pj-chat-titles">
+                <strong id="pjChatTitle">项目</strong>
+                <span id="pjChatStatus">聊需求中</span>
+              </div>
+              <button class="pj-preview-btn" id="pjChatPreviewBtn" type="button">预览</button>
+            </header>
+            <div class="pj-chat-messages" id="pjChatMessages"></div>
+            <div class="pj-chat-bottom">
+              <div class="pj-chips" id="pjChatChips"></div>
+              <form class="pj-chat-form" id="pjChatForm">
+                <input id="pjChatInput" type="text" placeholder="说说你的想法或要改的地方" autocomplete="off" />
+                <button class="pj-send" type="submit" aria-label="发送">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                </button>
+              </form>
+            </div>
+          </section>
 
           <!-- ==================== 底部 5-Tab 一级导航栏 ==================== -->
           <nav class="bottom-nav" aria-label="移动端主导航">
