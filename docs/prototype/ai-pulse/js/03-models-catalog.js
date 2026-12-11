@@ -658,88 +658,43 @@ function renderModelCards() {
   const visible = filtered.slice(0, state.dirPageSize);
   const cardsHtml = visible.map(m => {
     const starred = state.starredModels.has(m.id);
-    const priceStr = m.isPerSec
-      ? `$${m.inR}~$${m.outR}/秒`
-      : m.isDynamicPrice
-        ? "动态路由计费"
-        : (m.inR === 0 && m.outR === 0 ? "免费 ($0)" : `入 $${m.inR} / 出 $${m.outR}`);
-    const aaBadge = m.aaIntel !== null
-      ? `<span class="badge badge-amber">AA智力 ${m.aaIntel}</span>`
-      : (m.designArena ? `<span class="badge badge-cyan">视觉Elo ${m.designArena.elo}</span>` : "");
-    const exp = deriveModelExperienceProfile(m);
-    const hwShort = exp.hwMinTier === 0 ? "📱 手机8G可离线跑"
-      : exp.hwMinTier === 1 ? "💻 16G笔记本可跑"
-      : exp.hwMinTier === 2 ? "🎛️ 32G高配本地跑"
-      : "🔒 API零训练留存";
+    let priceMain, priceSub;
+    if (m.isPerSec) { priceMain = `$${m.inR}~${m.outR}`; priceSub = "每秒"; }
+    else if (m.isDynamicPrice) { priceMain = "动态"; priceSub = "按路由计费"; }
+    else if (m.inR === 0 && m.outR === 0) { priceMain = "免费"; priceSub = ""; }
+    else { priceMain = `$${m.inR} / $${m.outR}`; priceSub = "入 / 出 每百万"; }
+    const tierNum = String(m.thinkTier || "").match(/(\d+)\s*档/);
+    const thinkShort = tierNum ? `${tierNum[1]} 档思考` : (/不支持|无思考|关闭/.test(m.thinkTier || "") ? "" : (/自适应|adaptive/i.test(m.thinkTier || "") ? "自适应思考" : ""));
+    const facts = [
+      m.ctx && m.ctx !== "未公布" ? `${m.ctx} 上下文` : "",
+      m.inMods && m.inMods.length ? `输入 ${m.inMods.join("")}` : "",
+      thinkShort
+    ].filter(Boolean);
     return `
-      <article class="card card-interactive m-spec-card" data-open-model="${esc(m.id)}">
-        <div class="msc-head">
-          <div class="msc-logo-title">
-            ${renderVendorAvatar(m)}
-            <div>
-              <div class="msc-name-row">
-                <strong>${esc(m.name)}</strong>
-                ${m.isNew ? '<span class="badge badge-coral">新</span>' : ""}
-                ${m.open ? '<span class="badge badge-emerald">开源</span>' : '<span class="badge badge-neutral">闭源</span>'}
-                ${aaBadge}
-                ${starred ? '<span style="color:var(--amber);font-size:11px;">★</span>' : ""}
-              </div>
-              <div class="msc-vendor-line">
-                <span>${esc(m.vendor)} (${m.region === "cn" ? "国内" : "海外"})</span>
-                <span>·</span>
-                <span style="color:var(--cyan);font-weight:600">${esc(m.thinkTier)}</span>
-              </div>
-            </div>
+      <article class="md-row" data-open-model="${esc(m.id)}">
+        ${renderVendorAvatar(m)}
+        <div class="md-main">
+          <div class="md-top">
+            <strong class="md-name">${esc(m.name)}</strong>
+            <span class="md-price tabular">${esc(priceMain)}</span>
           </div>
-          <div class="msc-release">
-            <div>${esc(m.release)}</div>
-            <div style="font-size:9.5px;margin-top:1px;">发布日期</div>
+          <div class="md-sub">
+            <span class="md-meta">${esc(m.vendor)} · ${esc(m.release)} · ${esc(m.type)}</span>
+            <span class="md-price-unit">${esc(priceSub)}</span>
           </div>
-        </div>
-
-        <p class="msc-persona">${esc(m.persona)}</p>
-
-        <div class="msc-exp-strip">
-          <span class="exp-micro-chip" style="color:var(--amber);border-color:var(--amber-border);background:var(--amber-soft)">⚡ ${m.type === "视频生成" ? "按秒渲染" : `约 ${exp.tps} 字/秒`}</span>
-          <span class="exp-micro-chip" style="color:var(--emerald);border-color:var(--emerald-border);background:var(--emerald-soft)">🛡️ 诚实度 ${exp.honestPct}%</span>
-          <span class="exp-micro-chip">${esc(exp.netTag)}</span>
-          <span class="exp-micro-chip">${hwShort}</span>
-        </div>
-
-        <div class="msc-grid-4">
-          <div class="msc-cell">
-            <small>类型</small>
-            <b>${esc(m.type)}</b>
+          <div class="md-facts">
+            ${m.isNew ? `<span class="md-tag new">新</span>` : ""}
+            ${m.open ? `<span class="md-tag open">开源</span>` : ""}
+            ${starred ? `<span class="md-tag star">★ 已关注</span>` : ""}
+            ${facts.map(f => `<span class="md-fact">${esc(f)}</span>`).join("")}
           </div>
-          <div class="msc-cell">
-            <small>输入模态 (${m.inMods.length}类)</small>
-            <div class="mod-io-badges">${m.inMods.map(x => `<span class="io-dot">${esc(x)}</span>`).join("")}</div>
-          </div>
-          <div class="msc-cell">
-            <small>上下文</small>
-            <b class="tabular">${esc(m.ctx)}</b>
-          </div>
-          <div class="msc-cell">
-            <small>价格 (${m.isPerSec ? "每秒" : "每百万Tok"})</small>
-            <b class="tabular" style="color:var(--amber)">${esc(priceStr)}</b>
-          </div>
-        </div>
-
-        <div class="msc-bottom-row">
-          <div class="score-4d-grid">
-            <div class="s4-item"><span>聪明</span>${buildTenDots(m.bars[0], false)}</div>
-            <div class="s4-item"><span>编程</span>${buildTenDots(m.bars[1], false)}</div>
-            <div class="s4-item"><span>记性</span>${buildTenDots(m.bars[2], true)}</div>
-            <div class="s4-item"><span>便宜</span>${buildTenDots(m.bars[3], true)}</div>
-          </div>
-          <span class="section-link" style="flex-shrink:0;">详情 →</span>
         </div>
       </article>
     `;
   }).join("");
 
   const moreHtml = filtered.length > visible.length
-    ? `<button class="load-more-btn" id="loadMoreModelsBtn" type="button">加载更多模型 (当前显示 ${visible.length} / 共 ${filtered.length} 款) ↓</button>`
+    ? `<button class="load-more-btn" id="loadMoreModelsBtn" type="button">再看 ${Math.min(25, filtered.length - visible.length)} 款（${visible.length} / ${filtered.length}）</button>`
     : "";
 
   box.innerHTML = cardsHtml + moreHtml;
@@ -872,7 +827,7 @@ function renderModelDetailOverlay() {
     <!-- 5项完整价格明细表 + 3:1 混合折算人民币价 -->
     <section class="card" style="padding:12px 13px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="font-size:12.8px;">${m.isPerSec ? "多模态按秒生成费率" : "价格明细 (每百万 Token · OpenRouter 实时)"}</strong>
+        <strong style="font-size:12.8px;">${m.isPerSec ? "按秒计费" : "价格（美元 / 每百万 Token）"}</strong>
         <span class="badge badge-amber">${esc(calcBlendCny(m))}</span>
       </div>
       ${m.isPerSec ? `
@@ -880,7 +835,7 @@ function renderModelDetailOverlay() {
       ` : `
         <div class="price-5col">
           <div class="p5-box"><small>输入</small><b>$${m.inR}</b></div>
-          <div class="p5-box"><small>输出(含思考)</small><b style="color:var(--amber)">$${m.outR}</b></div>
+          <div class="p5-box"><small>输出</small><b style="color:var(--amber)">$${m.outR}</b></div>
           <div class="p5-box"><small>缓存读取</small><b style="color:var(--emerald)">${fmtCell(m.cacheRead)}</b></div>
           <div class="p5-box"><small>缓存写入</small><b>${fmtCell(m.cacheWrite)}</b></div>
           <div class="p5-box"><small>批处理</small><b>${fmtCell(m.batchR)}</b></div>

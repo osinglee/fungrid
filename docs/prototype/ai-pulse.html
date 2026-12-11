@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>小方格 AI (FunGrid) · 动态图解、对话造项目与大模型实时比价小程序原型</title>
-  <link rel="stylesheet" href="./ai-pulse/css/base-layout.css" />
-  <link rel="stylesheet" href="./ai-pulse/css/views-components.css" />
+  <link rel="stylesheet" href="./ai-pulse/css/base-layout.css?v=1211c" />
+  <link rel="stylesheet" href="./ai-pulse/css/views-components.css?v=1211c" />
 </head>
 <body>
   <main class="stage">
@@ -651,66 +651,56 @@
 
             <!-- ==================== TAB 4: 模型库（超详实全字段移动卡片库 · 算账 · 雷达PK） ==================== -->
             <div class="tab-view" id="view-models">
-              <header class="page-hero-mini">
-                <h1>全球大模型发布追踪库</h1>
-                <p>涵盖精确发版日、输入输出模态、思考档位、上下文体感与细分价格</p>
-              </header>
-
-              <div class="seg-bar" id="modelsSubNav" data-hotspot>
-                <button class="seg-btn active" data-msub="directory" type="button">全规格目录</button>
-                <button class="seg-btn" data-msub="calculator" type="button">算账·选型处方</button>
-                <button class="seg-btn" data-msub="arena" type="button">雷达PK·盲测</button>
+              <div class="seg-bar" id="modelsSubNav" data-hotspot style="margin-top:4px;">
+                <button class="seg-btn active" data-msub="directory" type="button">模型目录</button>
+                <button class="seg-btn" data-msub="calculator" type="button">算账选型</button>
+                <button class="seg-btn" data-msub="arena" type="button">对比 PK</button>
               </div>
 
               <!-- 子视图 1：超详实全规格模型追踪目录 -->
               <div class="subview-pane active" id="msub-directory">
-                <div class="live-sync-strip" id="openApiHubBanner" role="button" tabindex="0" data-hotspot>
-                  <div style="display:flex;align-items:center;gap:6px;min-width:0;">
-                    <span class="pulse-dot-sm"></span>
-                    <span id="liveSyncStatusText" style="font-weight:680;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">正在直连 OpenRouter + models.dev 实时同步...</span>
-                  </div>
-                  <span style="color:var(--emerald);font-weight:750;flex-shrink:0;">数据源 →</span>
+                <div class="md-summary" id="openApiHubBanner" role="button" tabindex="0" data-hotspot>
+                  <span class="pulse-dot-sm"></span>
+                  <span class="md-summary-text"><b id="kpiTotal">20</b> 款 · <b id="kpiVendors">11</b> 家厂商 · 国内 <b id="kpiCn">8</b> · 开源 <b id="kpiOpen">6</b></span>
+                  <span class="md-summary-link">数据来源 ›</span>
+                  <span id="liveSyncStatusText" hidden></span>
                 </div>
 
-                <div class="kpi-quad">
-                  <div class="kpi-mini"><strong id="kpiTotal">20</strong><span>实时收录模型</span></div>
-                  <div class="kpi-mini"><strong id="kpiVendors">11</strong><span>覆盖厂商</span></div>
-                  <div class="kpi-mini"><strong id="kpiCn" style="color:var(--amber)">8</strong><span>国内模型</span></div>
-                  <div class="kpi-mini"><strong id="kpiOpen" style="color:var(--emerald)">6</strong><span>开源权重</span></div>
-                </div>
-
-                <!-- 实时无门槛搜索（零付费墙！） -->
-                <div class="search-box" style="margin-bottom:6px;">
+                <div class="search-box" style="margin-bottom:8px;">
                   <svg class="icon icon-sm" style="color:var(--ink-3)" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                  <input id="dirSearchInput" type="text" placeholder="搜全部实时模型名、厂商、看视频、开源..." autocomplete="off" />
-                  <span class="tabular" id="dirMatchCount" style="font-size:10.5px;color:var(--ink-3)">20 款</span>
+                  <input id="dirSearchInput" type="text" placeholder="搜模型名或厂商" autocomplete="off" />
                 </div>
 
-                <!-- 按地区与能力筛选胶囊 -->
-                <div class="h-scroll-tags" id="dirFilterPills" style="padding-top:2px;">
+                <div class="h-scroll-tags" id="dirFilterPills" style="padding-top:0;">
                   <button class="mini-tag active" data-dfilt="all" type="button">全部</button>
-                  <button class="mini-tag" data-dfilt="bench" type="button">已评测 (AA跑分)</button>
-                  <button class="mini-tag" data-dfilt="cn" type="button">国内厂商</button>
-                  <button class="mini-tag" data-dfilt="global" type="button">海外厂商</button>
-                  <button class="mini-tag" data-dfilt="open" type="button">开源权重</button>
-                  <button class="mini-tag" data-dfilt="omni" type="button">音视全模态</button>
-                  <button class="mini-tag" data-dfilt="genmedia" type="button">图像/视频生成</button>
-                  <button class="mini-tag" data-dfilt="cheap" type="button">免费与地板价</button>
+                  <button class="mini-tag" data-dfilt="cn" type="button">国内</button>
+                  <button class="mini-tag" data-dfilt="global" type="button">海外</button>
+                  <button class="mini-tag" data-dfilt="open" type="button">开源</button>
+                  <button class="mini-tag" data-dfilt="cheap" type="button">便宜</button>
+                  <button class="mini-tag" data-dfilt="omni" type="button">能看视频/听声音</button>
+                  <button class="mini-tag" data-dfilt="genmedia" type="button">生图/视频</button>
+                  <button class="mini-tag" data-dfilt="bench" type="button">有跑分</button>
                 </div>
 
-                <!-- 7种排序维度胶囊（新增极速吐字与少瞎编排序） -->
-                <div class="h-scroll-tags" id="dirSortPills" style="padding-top:4px;">
-                  <button class="mini-tag active" data-dsort="newest" type="button">按最新发布 ↓</button>
-                  <button class="mini-tag" data-dsort="smart" type="button">最聪明 ↓</button>
-                  <button class="mini-tag" data-dsort="fast" type="button">吐字最快 ↓</button>
-                  <button class="mini-tag" data-dsort="honest" type="button">少瞎编最稳 ↓</button>
-                  <button class="mini-tag" data-dsort="code" type="button">最会编程 ↓</button>
-                  <button class="mini-tag" data-dsort="memory" type="button">记性最好 ↓</button>
-                  <button class="mini-tag" data-dsort="cheap" type="button">最便宜 ↑</button>
+                <div class="md-list-bar">
+                  <span class="tabular" id="dirMatchCount">20 款</span>
+                  <label class="md-sort">
+                    <span>排序</span>
+                    <select id="dirSortSelect" aria-label="排序方式">
+                      <option value="newest">最新发布</option>
+                      <option value="smart">最聪明</option>
+                      <option value="code">最会编程</option>
+                      <option value="cheap">最便宜</option>
+                      <option value="memory">上下文最长</option>
+                      <option value="fast">吐字最快</option>
+                      <option value="honest">最少瞎编</option>
+                    </select>
+                  </label>
                 </div>
+                <div id="dirSortPills" hidden></div>
 
-                <!-- 移动端原生全规格卡片流 -->
-                <div class="model-cards-stack" id="modelCardsContainer"></div>
+                <!-- 模型列表 -->
+                <div class="md-list" id="modelCardsContainer"></div>
               </div>
 
               <!-- 子视图 2：智能选型处方 + 真实账单计算器 -->
@@ -962,14 +952,14 @@
 
 
   <!-- 模块化脚本按依赖顺序加载（同时兼容本地 HTTP 服务与 file:// 直接打开） -->
-  <script src="./ai-pulse/js/01-state-seeds.js"></script>
-  <script src="./ai-pulse/js/02-feed-news.js"></script>
-  <script src="./ai-pulse/js/03-models-catalog.js"></script>
-  <script src="./ai-pulse/js/04-models-arena.js"></script>
-  <script src="./ai-pulse/js/05-lab-science.js"></script>
-  <script src="./ai-pulse/js/06-creator-playbook.js"></script>
-  <script src="./ai-pulse/js/07-app-router.js"></script>
-  <script src="./ai-pulse/js/08-wechat-miniapp.js"></script>
-  <script src="./ai-pulse/js/09-clawd-project-lab.js"></script>
+  <script src="./ai-pulse/js/01-state-seeds.js?v=1211c"></script>
+  <script src="./ai-pulse/js/02-feed-news.js?v=1211c"></script>
+  <script src="./ai-pulse/js/03-models-catalog.js?v=1211c"></script>
+  <script src="./ai-pulse/js/04-models-arena.js?v=1211c"></script>
+  <script src="./ai-pulse/js/05-lab-science.js?v=1211c"></script>
+  <script src="./ai-pulse/js/06-creator-playbook.js?v=1211c"></script>
+  <script src="./ai-pulse/js/07-app-router.js?v=1211c"></script>
+  <script src="./ai-pulse/js/08-wechat-miniapp.js?v=1211c"></script>
+  <script src="./ai-pulse/js/09-clawd-project-lab.js?v=1211c"></script>
 </body>
 </html>

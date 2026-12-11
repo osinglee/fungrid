@@ -109,6 +109,13 @@ document.getElementById("dirFilterPills").addEventListener("click", e => {
   renderModelCards();
 });
 
+const dirSortSelectEl = document.getElementById("dirSortSelect");
+if (dirSortSelectEl) dirSortSelectEl.addEventListener("change", e => {
+  state.dirSort = e.target.value;
+  state.dirPageSize = 25;
+  renderModelCards();
+});
+
 document.getElementById("dirSortPills").addEventListener("click", e => {
   const btn = e.target.closest("[data-dsort]");
   if (!btn) return;
