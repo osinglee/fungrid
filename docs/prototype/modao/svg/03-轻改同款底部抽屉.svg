@@ -1,0 +1,47 @@
+<svg width="390" height="860" viewBox="0 0 390 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_4_122)">
+<rect width="390" height="860" rx="36" fill="#1C221F"/>
+<rect width="390" height="42" transform="translate(6 6)" fill="#F6F3EC"/>
+<text fill="#171D1A" style="white-space: pre" xml:space="preserve" font-family="JetBrains Mono" font-size="12" font-weight="bold" letter-spacing="0em"><tspan x="30" y="31.32">09:41</tspan></text>
+<path d="M146.5 27C146.5 20.9249 151.425 16 157.5 16H227.5C233.575 16 238.5 20.9249 238.5 27C238.5 33.0751 233.575 38 227.5 38H157.5C151.425 38 146.5 33.0751 146.5 27Z" fill="#0B0F0D"/>
+<text fill="#171D1A" style="white-space: pre" xml:space="preserve" font-family="JetBrains Mono" font-size="11" font-weight="bold" letter-spacing="0em"><tspan x="319" y="30.96">5G &#xb7; 88%</tspan></text>
+<text fill="#B0C0B8" style="white-space: pre" xml:space="preserve" font-family="Noto Sans SC" font-size="12" font-weight="500" letter-spacing="0em"><tspan x="26" y="73.8">&#x539f;&#x6a21;&#x677f;&#xff1a;&#x8ba1;&#x7f51;&#x5fc5;&#x8003;&#x7ffb;&#x8f6c;&#x95ea;&#x5361;</tspan></text>
+<text fill="#B0C0B8" style="white-space: pre" xml:space="preserve" font-family="Noto Sans SC" font-size="11.5" letter-spacing="0em"><tspan x="306" y="73.6">&#x5e95;&#x5c42;&#x4fdd;&#x6d3b;&#x4e2d;</tspan></text>
+<path d="M6 120C6 105.641 17.6406 94 32 94H358C372.359 94 384 105.641 384 120V854H6V120Z" fill="#FFFDF9"/>
+<g clip-path="url(#clip1_4_122)">
+<text fill="#171D1A" style="white-space: pre" xml:space="preserve" font-family="Noto Sans SC" font-size="18" font-weight="bold" letter-spacing="0em"><tspan x="26" y="128.2">&#x6539;&#x4e00;&#x4e2a;&#x6211;&#x7684;&#x540c;&#x6b3e;&#x7f51;&#x9875;</tspan></text>
+<path d="M289 121C289 115.201 293.701 110.5 299.5 110.5H353.5C359.299 110.5 364 115.201 364 121C364 126.799 359.299 131.5 353.5 131.5H299.5C293.701 131.5 289 126.799 289 121Z" fill="#FBF0E7"/>
+<text fill="#C7592B" style="white-space: pre" xml:space="preserve" font-family="Noto Sans SC" font-size="11" font-weight="bold" letter-spacing="0em"><tspan x="299" y="125.4">&#x96f6;&#x4ee3;&#x7801;&#x6539;&#x88c5;</tspan></text>
+</g>
+<text fill="#46504B" style="white-space: pre" xml:space="preserve" font-family="Noto Sans SC" font-size="13" font-weight="bold" letter-spacing="0em"><tspan x="26" y="160.2">1. &#x6211;&#x60f3;&#x628a;&#x5b83;&#x66ff;&#x6362;&#x6210;&#x4ec0;&#x4e48;&#x5185;&#x5bb9;&#xff1f;</tspan></text>
+<path d="M36 178.5H354C359.247 178.5 363.5 182.753 363.5 188V210C363.5 215.247 359.247 219.5 354 219.5H36C30.7533 219.5 26.5 215.247 26.5 210V188C26.5 182.753 30.7533 178.5 36 178.5Z" fill="#1D5E4C"/>
+<path d="M36 178.5H354C359.247 178.5 363.5 182.753 363.5 188V210C363.5 215.247 359.247 219.5 354 219.5H36C30.7533 219.5 26.5 215.247 26.5 210V188C26.5 182.753 30.7533 178.5 36 178.5Z" stroke="#1D5E4C"/>
+<text fill="#FFFDF9" style="white-space: pre" xml:space="preserve" font-family="Noto Sans SC" font-size="13" font-weight="bold" letter-spacing="0em"><tspan x="41" y="204.2">&#x2713;  &#x6362;&#x6210;&#x300a;&#x751f;&#x7269;&#x5316;&#x5b66;&#x300b;&#x4ee3;&#x8c22;&#x4e0e;&#x9176;&#x5fc5;&#x8003; 30 &#x9898;</tspan></text>
+<path d="M26 245C26 239.477 30.4772 235 36 235H354C359.523 235 364 239.477 364 245V267C364 272.523 359.523 277 354 277H36C30.4771 277 26 272.523 26 267V245Z" fill="#F6F3EC"/>
+<path d="M36 235.5H354C359.247 235.5 363.5 239.753 363.5 245V267C363.5 272.247 359.247 276.5 354 276.5H36C30.7533 276.5 26.5 272.247 26.5 267V245C26.5 239.753 30.7533 235.5 36 235.5Z" stroke="#192A22" stroke-opacity="0.11"/>
+<text fill="#171D1A" style="white-space: pre" xml:space="preserve" font-family="Noto Sans SC" font-size="13" font-weight="500" letter-spacing="0em"><tspan x="41" y="261.2">    &#x6362;&#x6210;&#x300a;&#x9ad8;&#x7b49;&#x6570;&#x5b66;&#x300b;&#x6781;&#x9650;&#x4e0e;&#x5bfc;&#x6570;&#x516c;&#x5f0f;&#x901f;&#x8bb0;&#x5361;</tspan></text>
+<path d="M26 302C26 296.477 30.4772 292 36 292H354C359.523 292 364 296.477 364 302V324C364 329.523 359.523 334 354 334H36C30.4771 334 26 329.523 26 324V302Z" fill="#F6F3EC"/>
+<path d="M36 292.5H354C359.247 292.5 363.5 296.753 363.5 302V324C363.5 329.247 359.247 333.5 354 333.5H36C30.7533 333.5 26.5 329.247 26.5 324V302C26.5 296.753 30.7533 292.5 36 292.5Z" stroke="#192A22" stroke-opacity="0.11"/>
+<text fill="#171D1A" style="white-space: pre" xml:space="preserve" font-family="Noto Sans SC" font-size="13" font-weight="500" letter-spacing="0em"><tspan x="41" y="318.2">    &#x6362;&#x6210;&#x6211;&#x4eec;&#x73ed; 45 &#x4eba;&#x8bfe;&#x5802;&#x968f;&#x673a;&#x70b9;&#x540d;&#x4e0e;&#x5206;&#x7ec4;&#x5668;</tspan></text>
+<text fill="#46504B" style="white-space: pre" xml:space="preserve" font-family="Noto Sans SC" font-size="13" font-weight="bold" letter-spacing="0em"><tspan x="26" y="362.2">2. &#x987a;&#x624b;&#x52a0;&#x4e0a;&#x4ec0;&#x4e48;&#x4e92;&#x52a8;&#x5c0f;&#x529f;&#x80fd;&#xff1f;</tspan></text>
+<path d="M26 390.5C26 384.701 30.701 380 36.5 380H200.5C206.299 380 211 384.701 211 390.5C211 396.299 206.299 401 200.5 401H36.5C30.701 401 26 396.299 26 390.5Z" fill="#E3EFE9"/>
+<text fill="#1D5E4C" style="white-space: pre" xml:space="preserve" font-family="Noto Sans SC" font-size="11" font-weight="bold" letter-spacing="0em"><tspan x="36" y="394.9">&#x2713; &#x7b54;&#x9519;&#x5361;&#x7247;&#x81ea;&#x52a8;&#x6392;&#x5230;&#x961f;&#x5c3e;&#x5faa;&#x73af;&#x91cd;&#x5237;</tspan></text>
+<path d="M26 419.5C26 413.701 30.701 409 36.5 409H200.5C206.299 409 211 413.701 211 419.5C211 425.299 206.299 430 200.5 430H36.5C30.701 430 26 425.299 26 419.5Z" fill="#E3EFE9"/>
+<text fill="#1D5E4C" style="white-space: pre" xml:space="preserve" font-family="Noto Sans SC" font-size="11" font-weight="bold" letter-spacing="0em"><tspan x="36" y="423.9">&#x2713; &#x9876;&#x90e8;&#x663e;&#x793a;&#x5168;&#x5bbf;&#x820d;&#x5237;&#x9898;&#x51b2;&#x523a;&#x8fdb;&#x5ea6;&#x6761;</tspan></text>
+<path d="M26 461C26 452.163 33.1634 445 42 445H348C356.837 445 364 452.163 364 461V510C364 518.837 356.837 526 348 526H42C33.1634 526 26 518.837 26 510V461Z" fill="#EFF6F2"/>
+<path d="M42 445.5H348C356.56 445.5 363.5 452.44 363.5 461V510C363.5 518.56 356.56 525.5 348 525.5H42C33.4396 525.5 26.5 518.56 26.5 510V461C26.5 452.44 33.4396 445.5 42 445.5Z" stroke="#1D5E4C" stroke-opacity="0.28"/>
+<text fill="#1D5E4C" style="white-space: pre" xml:space="preserve" font-family="Noto Sans SC" font-size="12.5" font-weight="bold" letter-spacing="0em"><tspan x="41" y="470.5">&#x4e3a;&#x4ec0;&#x4e48;&#x53bb; Xmind Code &#x751f;&#x6210;&#xff1f;</tspan></text>
+<text fill="#46504B" style="white-space: pre" xml:space="preserve" font-family="Noto Sans SC" font-size="12" letter-spacing="0em"><tspan x="41" y="490.8">&#x751f;&#x6210;&#x4f60;&#x7684;&#x4e13;&#x5c5e;&#x56fa;&#x5b9a;&#x7f51;&#x5740;&#xff0c;&#x53d1;&#x5230;&#x5bbf;&#x820d;&#x7fa4;&#x6216;&#x73ed;&#x7ea7;&#x7fa4;&#xff0c;&#x6240;&#x6709;&#x540c;&#x5b66;&#x4e0d;</tspan><tspan x="41" y="508.8">&#x7528;&#x88c5; App &#x70b9;&#x5f00;&#x94fe;&#x63a5;&#x5c31;&#x80fd;&#x76f4;&#x63a5;&#x5237;&#xff01;</tspan></text>
+<path d="M26 811C26 800.507 34.5066 792 45 792H345C355.493 792 364 800.507 364 811C364 821.493 355.493 830 345 830H45C34.5066 830 26 821.493 26 811Z" fill="#121816"/>
+<text fill="#FFFDF9" style="white-space: pre" xml:space="preserve" font-family="Noto Sans SC" font-size="13" font-weight="bold" letter-spacing="0em"><tspan x="73.5" y="816.2">X  &#x5e26;&#x8fd9;&#x5957;&#x9700;&#x6c42;&#x53bb; Xmind Code &#x4e00;&#x952e;&#x751f;&#x6210; &#x2197;</tspan></text>
+</g>
+<rect x="3" y="3" width="384" height="854" rx="33" stroke="#1C221F" stroke-width="6"/>
+<defs>
+<clipPath id="clip0_4_122">
+<rect width="390" height="860" rx="36" fill="white"/>
+</clipPath>
+<clipPath id="clip1_4_122">
+<rect width="338" height="22" fill="white" transform="translate(26 110)"/>
+</clipPath>
+</defs>
+</svg>

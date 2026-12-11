@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>小方格 AI (FunGrid) · 动态图解、对话造项目与大模型实时比价小程序原型</title>
+  <link rel="stylesheet" href="./ai-pulse/css/base-layout.css" />
+  <link rel="stylesheet" href="./ai-pulse/css/views-components.css" />
+</head>
+<body>
+  <main class="stage">
+    <!-- ==================== 桌面端左侧：产品评审与数据源架构控制台 ==================== -->
+    <aside class="side-panel">
+      <div class="brand-lockup">
+        <div class="brand-mark">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"/></svg>
+        </div>
+        <div>
+          <h1>小方格 AI · 动态图解与对话造项目小程序</h1>
+          <p>图解 Tab 全动画看懂 AI · 造项目 Tab 直连 code.clawdrouter.com 生成二级域名应用</p>
+        </div>
+      </div>
+
+      <div class="status-pill-bar">
+        <div class="live-status-left">
+          <span class="live-dot"></span>
+          <span class="live-route" id="sideLiveRoute">当前：情报 · 专题日报与发版流</span>
+        </div>
+        <span class="neutral-badge">图解 + 造项目双引擎</span>
+      </div>
+
+      <div class="side-card">
+        <div class="side-card-head">
+          <div class="side-card-title">
+            <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>
+            从「看懂 AI」到「上线专属二级域名项目」全闭环
+          </div>
+        </div>
+        <ul class="side-points">
+          <li>
+            <span class="num">1</span>
+            <span><strong>真项目实验室 (打通 code.clawdrouter.com)</strong>：小程序内像聊天一样提需求，智能体写代码并提供隔离预览，一键发布生成 <code style="font-family:var(--font-mono);font-size:10.5px;">p***.code.clawdrouter.com</code> 专属二级域名。</span>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <span><strong>亲手试玩「让 AI 做 2 秒 SVG 动画」</strong>：选主题与思考档位，当场看 AI 输出从僵硬平移进化为带蓄力尾焰与视差云层的精美 2 秒 SVG 动效。</span>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <span><strong>全 SVG 动画拆解「思考等级 & 做项目管项目」</strong>：用避障路线、盖楼拼装、切积木拆单机与防失忆交接本动画，一点就懂怎么指挥 AI。</span>
+          </li>
+          <li>
+            <span class="num">4</span>
+            <span><strong>470+ 实时模型库 + 个人云端应用库</strong>：直连公开数据源查价格跑分，对话创建的二级域名项目与 SVG 作品自动沉淀至「我的」随时分享微信好友。</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="side-card">
+        <div class="side-card-head">
+          <div class="side-card-title">
+            <svg class="icon icon-xs" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            核心互动动画与视图一键直达
+          </div>
+          <span class="kbd-hint">快捷键 1-5</span>
+        </div>
+        <div class="quick-jumps">
+          <button class="jump-btn active" data-jump-tab="feed" type="button"><span>情报 · 新发与日报</span><span>01</span></button>
+          <button class="jump-btn" data-jump-tab="lab" type="button" style="border-color:var(--amber-border)"><span>图解 · 动画拆解概念</span><span>02</span></button>
+          <button class="jump-btn" data-jump-tab="playbook" type="button" style="border-color:var(--emerald-border)"><span>造项目 · 对话建真站</span><span>03</span></button>
+          <button class="jump-btn" data-jump-tab="models" type="button"><span id="sideModelsJumpLabel">模型库 · 实时同步</span><span>04</span></button>
+          <button class="jump-btn" data-jump-tab="me" type="button"><span>我的 · 应用与作品</span><span>05</span></button>
+          <button class="jump-btn" data-jump-clawd-lab="1" type="button" style="background:var(--emerald-soft);border-color:var(--emerald-border);color:var(--emerald);font-weight:700">
+            <span>🚀 对话建二级域名站</span><span>→</span>
+          </button>
+          <button class="jump-btn" id="sideClawdArchBtn" type="button" style="background:var(--emerald-soft);border-color:var(--emerald-border);color:var(--emerald);font-weight:700">
+            <span>🔌 接口关联方案</span><span>→</span>
+          </button>
+          <button class="jump-btn" data-jump-tab="lab" type="button" style="background:var(--amber-soft);border-color:var(--amber-border);color:var(--amber);font-weight:700">
+            <span>🎬 图解：2秒 SVG 动画</span><span>→</span>
+          </button>
+          <button class="jump-btn" id="sideOfficialPriceBtn" type="button" style="background:var(--cyan-soft);border-color:var(--cyan-border);color:var(--cyan);font-weight:700">
+            <span>💱 全球订阅官价对比</span><span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <div class="side-card-head">
+          <div class="side-card-title">
+            <svg class="icon icon-xs" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            三源公开 API 实时直连管线
+          </div>
+          <button class="section-link" id="sideOpenApiHubBtn" type="button">接口控制台 →</button>
+        </div>
+        <div class="source-tags" id="sideApiStatusTags">
+          <span class="src-pill">OpenRouter API: 连接中...</span>
+          <span class="src-pill">models.dev: 连接中...</span>
+          <span class="src-pill">Artificial Analysis: 内嵌跑分</span>
+        </div>
+        <div class="demo-tools">
+          <button class="tool-toggle" id="toggleHotspotBtn" type="button">
+            <svg class="icon icon-xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+            <span id="hotspotText">高亮可交互热点</span>
+          </button>
+          <button class="tool-toggle" id="sideResyncBtn" type="button">↻ 重新拉取实时数据</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== 居中 iPhone 银白真机交互原型 ==================== -->
+    <div class="phone-wrap">
+      <span class="phone-btn-mute"></span>
+      <span class="phone-btn-vol-up"></span>
+      <span class="phone-btn-vol-down"></span>
+      <span class="phone-btn-power"></span>
+
+      <section class="phone-shell" aria-label="小方格 AI 移动端交互原型">
+        <div class="phone-screen" id="phoneScreen">
+          <!-- 状态栏 -->
+          <div class="status-bar">
+            <span class="tabular">09:35</span>
+            <div class="dynamic-island"><span class="island-lens"></span></div>
+            <div class="status-icons">
+              <span class="sig-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="status-net">5G</span>
+              <span class="battery-pill" aria-label="电量 90%">
+                <span class="battery-body"><span class="battery-fill"></span></span>
+                <span class="battery-cap"></span>
+              </span>
+            </div>
+          </div>
+
+          <!-- 微信小程序原生顶部导航头 + 右上角官方胶囊栏 (⋯ | ◎) -->
+          <div class="wx-navbar" data-hotspot>
+            <div class="wx-nav-left">
+              <span class="pulse-dot-sm"></span>
+              <span>小程序版</span>
+            </div>
+            <div class="wx-nav-title" id="wxNavTitle">小方格 AI · 热点情报</div>
+            <div class="wx-capsule" aria-label="微信小程序胶囊按钮">
+              <button class="wx-cap-btn" id="wxCapsuleMenuBtn" type="button" title="转发与分享海报">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.6"/><circle cx="19" cy="12" r="2.1"/></svg>
+              </button>
+              <span class="wx-cap-divider"></span>
+              <button class="wx-cap-btn" id="wxCapsuleCloseBtn" type="button" title="返回小程序首页">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+          <div class="views-wrap">
+
+            <!-- ==================== TAB 1: 情报（微信小程序金刚区 · 实时热点 · 早报海报） ==================== -->
+            <div class="tab-view active" id="view-feed">
+              <!-- 六源实时 AI 新闻热点直连状态条（已避让右上角小程序胶囊） -->
+              <div class="live-sync-strip" id="openNewsHubBanner" role="button" tabindex="0" style="margin-top:2px;" data-hotspot>
+                <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+                  <span class="pulse-dot-sm"></span>
+                  <span id="liveNewsSyncText" style="font-weight:680;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">正在拉取量子位 / HN / TechCrunch / GitHub 最新热点...</span>
+                </div>
+                <span style="color:var(--emerald);font-weight:750;flex-shrink:0;">热点信源 →</span>
+              </div>
+
+              <form class="search-box" id="appSearchForm" data-hotspot>
+                <svg class="icon icon-sm" style="color:var(--ink-3)" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input id="appSearchInput" type="text" placeholder="搜模型 / 会议转纪要 / Agent是啥 / MCP..." autocomplete="off" />
+                <button class="search-btn" type="submit">速查</button>
+              </form>
+
+              <!-- 微信小程序 4 宫格零门槛高频金刚区 -->
+              <div class="wx-kingkong-grid" data-hotspot>
+                <button class="wx-kk-item" data-jump-clawd-lab="1" type="button">
+                  <div class="wx-kk-icon" style="background:var(--emerald-soft);color:var(--emerald)">🚀</div>
+                  <span>对话建真项目</span>
+                </button>
+                <button class="wx-kk-item" id="openSceneCompassBtn" type="button">
+                  <div class="wx-kk-icon" style="background:var(--amber-soft);color:var(--amber)">🧭</div>
+                  <span>按事找AI罗盘</span>
+                </button>
+                <button class="wx-kk-item" id="openJargonDictBtn" type="button">
+                  <div class="wx-kk-icon" style="background:var(--cyan-soft);color:var(--cyan)">📖</div>
+                  <span>黑话3秒词典</span>
+                </button>
+                <button class="wx-kk-item" id="officialPriceBtn" type="button">
+                  <div class="wx-kk-icon" style="background:var(--coral-soft);color:var(--coral)">💱</div>
+                  <span>全球官价参考</span>
+                </button>
+              </div>
+
+              <!-- 实时 API 最新上架模型脉冲横滑带 -->
+              <div class="live-rail" id="liveNewModelsRail"></div>
+
+              <!-- 实时自动提炼今日 AI 热点专题日报卡（新增一键生成微信群早报长图） -->
+              <section class="card digest-card" data-hotspot>
+                <div class="digest-top">
+                  <div style="display:flex;align-items:center;gap:5px;white-space:nowrap;">
+                    <span class="pulse-dot-sm"></span>
+                    <strong style="font-size:12.4px;">今日 60s 早报</strong>
+                    <span class="tabular" id="digestSyncTimeLabel" style="font-size:10px;color:var(--ink-3)">实时更新</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0;">
+                    <button class="section-link" id="openMorningPosterBtn" type="button" style="color:var(--emerald);">🖼️ 早报海报</button>
+                    <button class="section-link" id="copyDigestBtn" type="button">复制</button>
+                  </div>
+                </div>
+                <div class="h-scroll-tags" id="digestTopicTabs" style="padding-top:0;">
+                  <button class="mini-tag active" data-dtopic="cn_hot" type="button">🔥 今日中文头条</button>
+                  <button class="mini-tag" data-dtopic="global_hot" type="button">🌍 硅谷与HN热议</button>
+                  <button class="mini-tag" data-dtopic="open_hot" type="button">⭐ 爆火开源与新模型</button>
+                </div>
+                <ul class="digest-bullets" id="digestBulletList"></ul>
+              </section>
+
+              <!-- 阅读视角切换 -->
+              <div class="demystify-bar">
+                <div class="demystify-left">
+                  <span style="color:var(--amber)">⚡</span>
+                  <span>热点阅读视角：</span>
+                </div>
+                <div class="mode-pill-switch" id="voiceSwitch">
+                  <button class="mps-btn active" data-voice="plain" type="button">中文导读·说人话</button>
+                  <button class="mps-btn" data-voice="raw" type="button">媒体原版摘要</button>
+                </div>
+              </div>
+
+              <div class="h-scroll-tags" id="newsCategoryBar">
+                <button class="mini-tag active" data-ncat="all" type="button" id="newsAllCountTab">全部实时热点</button>
+                <button class="mini-tag" data-ncat="cn_live" type="button">🇨🇳 中文 AI 媒体</button>
+                <button class="mini-tag" data-ncat="global_live" type="button">🌍 硅谷 & HN 热榜</button>
+                <button class="mini-tag" data-ncat="github_hf" type="button">⭐ 爆火开源 & 论文</button>
+                <button class="mini-tag" data-ncat="curated" type="button">🧠 重磅模型深拆</button>
+              </div>
+
+              <div class="news-stack" id="newsFeedContainer"></div>
+            </div>
+
+            <!-- ==================== TAB 2: 图解（少文字全动画可视化拆解 · 2秒SVG · 黑话3秒漫画 · 思考与多模态） ==================== -->
+            <div class="tab-view" id="view-lab">
+              <header class="page-hero-mini">
+                <h1>AI 动态图解馆</h1>
+                <p>拒绝长篇文字！亲手拨参数生成动画，一眼看明白 AI 热词、思考等级与四模态</p>
+              </header>
+
+              <section class="card card-interactive lab-progress-banner" id="labProgressBanner" data-hotspot>
+                <div>
+                  <span class="badge badge-emerald">互动图解通关徽章</span>
+                  <strong style="display:block;font-size:12.8px;margin-top:3px;">已点亮 <span id="labBannerCount">1</span> / 6 个动态图解卡片</strong>
+                </div>
+                <span class="section-link">图解清单 →</span>
+              </section>
+
+              <div class="h-scroll-tags" id="labTopicFilter">
+                <button class="mini-tag active" data-lcat="all" type="button">全部图解</button>
+                <button class="mini-tag" data-lcat="sandbox" type="button">2秒动画台</button>
+                <button class="mini-tag" data-lcat="jargon" type="button">黑话3秒词典</button>
+                <button class="mini-tag" data-lcat="reasoning" type="button">思考等级对比</button>
+                <button class="mini-tag" data-lcat="modality" type="button">文/图/视/音</button>
+                <button class="mini-tag" data-lcat="protocol" type="button">协议与演进史</button>
+              </div>
+
+              <!-- 新手王牌创作台：自己输入想法、调时长与配色，生成动画并保存到「我的」 -->
+              <div data-lab-group="sandbox">
+                <div class="section-head" style="margin-top:8px;">
+                  <h2>
+                    <span>亲手创作 · 让 AI 生成专属 SVG 动画</span>
+                    <span class="badge badge-emerald">可保存到我的</span>
+                  </h2>
+                  <button class="section-link" id="replay2sBtn" type="button">↻ 重播动画</button>
+                </div>
+
+                <section class="card" style="padding:11px 12px;" data-hotspot>
+                  <!-- 1. 用户自由输入任意创作主题 -->
+                  <form class="creator-input-row" id="svgCreatorForm">
+                    <input id="svgCustomTopicInput" type="text" placeholder="输入你想画的动画：如 热咖啡冒蒸汽 / 萌猫招手 / 闪电快充..." autocomplete="off" />
+                    <button class="search-btn" type="submit">✨ AI 生成</button>
+                  </form>
+
+                  <div class="h-scroll-tags" id="svg2sSceneTabs" style="padding-top:0;margin-bottom:7px;">
+                    <button class="mini-tag active" data-s2scene="rocket" type="button">🚀 火箭升空</button>
+                    <button class="mini-tag" data-s2scene="coffee" type="button">☕ 热咖啡冒气</button>
+                    <button class="mini-tag" data-s2scene="bolt" type="button">⚡ 闪电快充</button>
+                    <button class="mini-tag" data-s2scene="cat" type="button">🐱 招财猫摇手</button>
+                    <button class="mini-tag" data-s2scene="badge" type="button">✅ 弹性勋章</button>
+                    <button class="mini-tag" data-s2scene="sun" type="button">☀️ 拨云见日</button>
+                  </div>
+
+                  <!-- 2. 亲手调节动画秒数 (0.8s ~ 4.0s) 与主题配色 -->
+                  <div class="creator-knobs-bar">
+                    <div style="display:flex;align-items:center;gap:6px;flex:1;">
+                      <span style="color:var(--ink-2);font-weight:700;white-space:nowrap;">时长 <b class="tabular" id="svgDurLabel" style="color:var(--amber)">2.0s</b></span>
+                      <input id="svgDurRange" type="range" min="0.8" max="4.0" step="0.2" value="2.0" style="flex:1;accent-color:var(--amber);" />
+                    </div>
+                    <div class="color-dots" id="svgColorDots" aria-label="切换动画主色调">
+                      <button class="c-dot active" data-scolor="#C85A1B" style="background:#C85A1B" type="button" title="暖陶橙"></button>
+                      <button class="c-dot" data-scolor="#0E7A5A" style="background:#0E7A5A" type="button" title="森林翠"></button>
+                      <button class="c-dot" data-scolor="#0B7294" style="background:#0B7294" type="button" title="深海青"></button>
+                      <button class="c-dot" data-scolor="#D97706" style="background:#D97706" type="button" title="琥珀金"></button>
+                    </div>
+                  </div>
+
+                  <div style="font-size:10.8px;color:var(--ink-3);margin-bottom:4px;">3. 调节 AI 思考等级，对比同一作品的精细度变化：</div>
+                  <div class="seg-bar" id="svg2sTierTabs" style="margin-bottom:6px;">
+                    <button class="seg-btn" data-s2tier="0" type="button">随口一句(不思考)</button>
+                    <button class="seg-btn" data-s2tier="1" type="button">加回弹细节(浅想)</button>
+                    <button class="seg-btn active" data-s2tier="2" type="button">开深度思考精修</button>
+                  </div>
+
+                  <div class="svg-stage-box">
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px 0;font-size:10.2px;color:var(--ink-3);">
+                      <span id="svg2sBrainStatus" style="color:var(--emerald);font-weight:700;">AI 先构思蓄力曲线、尾焰粒子与云层遮挡</span>
+                      <span class="tabular" id="svg2sClockLabel" style="font-weight:750;color:var(--amber)">2.00s 循环</span>
+                    </div>
+                    <div id="svg2sCanvasMount"></div>
+                    <div class="svg-timer-bar"><div class="svg-timer-fill" id="svg2sProgressFill"></div></div>
+                  </div>
+
+                  <div class="plain-tip-pill" id="svg2sPlainNote"></div>
+
+                  <!-- 4. 一键保存到「我的作品库」 + 晒到微信群 + 下载 .svg 文件 -->
+                  <div style="display:grid;grid-template-columns:1.2fr 0.9fr 0.75fr;gap:6px;margin-top:8px;">
+                    <button class="btn-block" id="saveSvgToVaultBtn" type="button" style="margin-top:0;background:var(--emerald);padding:9px 8px;font-size:11.8px;">★ 存入「我的」</button>
+                    <button class="btn-block" id="shareSvgWechatBtn" type="button" style="margin-top:0;background:var(--amber);padding:9px 8px;font-size:11.8px;">📤 晒微信卡</button>
+                    <button class="btn-block" id="downloadSvgFileBtn" type="button" style="margin-top:0;background:var(--cyan);padding:9px 8px;font-size:11.8px;">⬇ .svg</button>
+                  </div>
+
+                  <div class="prompt-ready-box">
+                    <p id="svg2sPromptText"></p>
+                    <button class="search-btn" id="copy2sPromptBtn" type="button" style="flex-shrink:0;">复制指令</button>
+                  </div>
+                </section>
+              </div>
+
+              <!-- 新增小程序高频科普工具：AI 热词 3 秒 SVG 动画小词典 -->
+              <div data-lab-group="jargon">
+                <div class="section-head">
+                  <h2>
+                    <span>AI 黑话 3 秒动画小词典</span>
+                    <span class="badge badge-cyan">点热词秒懂</span>
+                  </h2>
+                  <button class="section-link" id="shareJargonCardBtn" type="button">转发科普卡 →</button>
+                </div>
+                <section class="card" style="padding:11px 12px;" data-hotspot>
+                  <div class="h-scroll-tags" id="jargonTermTabs" style="padding-top:0;margin-bottom:7px;">
+                    <button class="mini-tag active" data-jterm="token" type="button">🪙 Token 词元</button>
+                    <button class="mini-tag" data-jterm="agent" type="button">🤖 Agent 智能体</button>
+                    <button class="mini-tag" data-jterm="rag" type="button">📂 RAG 知识库</button>
+                    <button class="mini-tag" data-jterm="halluc" type="button">🫧 幻觉瞎编</button>
+                    <button class="mini-tag" data-jterm="distill" type="button">🧪 模型蒸馏</button>
+                    <button class="mini-tag" data-jterm="finetune" type="button">🩺 行业微调</button>
+                  </div>
+                  <div class="svg-stage-box" id="svgJargonStageMount"></div>
+                  <div class="plain-tip-pill" id="jargonPlainExplain" style="background:var(--cyan-soft);border-color:var(--cyan-border);"></div>
+                </section>
+              </div>
+
+              <!-- 关卡 01：思考等级实时神经树 + 避障产出 SVG 双屏直觉对比 -->
+              <div data-lab-group="reasoning">
+                <div class="section-head">
+                  <h2>
+                    <span>关卡 01 · 什么是「思考等级」？</span>
+                    <span class="badge badge-amber">调档看路线变化</span>
+                  </h2>
+                  <button class="section-link" data-open-lab="thinking" type="button">更多真题测试 →</button>
+                </div>
+
+                <section class="card inline-think-card" data-hotspot>
+                  <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.2px;color:var(--ink-2)">
+                    <span>切换档位，看 AI 脑子怎么想、路线怎么走：</span>
+                    <span class="tabular" id="inlineThinkTag" style="color:var(--amber);font-weight:750">Medium · 分支回溯</span>
+                  </div>
+                  <div class="mini-dial" id="inlineEffortDial">
+                    <button class="md-step" data-ieffort="0" type="button">不思考</button>
+                    <button class="md-step" data-ieffort="1" type="button">浅想 1s</button>
+                    <button class="md-step active" data-ieffort="2" type="button">深想 4s</button>
+                    <button class="md-step" data-ieffort="3" type="button">多路 9s</button>
+                    <button class="md-step" data-ieffort="4" type="button">极限19s</button>
+                  </div>
+                  <div class="mini-canvas-wrap">
+                    <canvas id="inlineTreeCanvas" aria-label="思考等级神经树动画"></canvas>
+                  </div>
+                  <!-- 新增：小白一秒看懂的 AI 实际输出避障路线 SVG 动画对比 -->
+                  <div class="svg-stage-box" id="inlineThinkRoadSvg" style="margin:7px 0 4px;"></div>
+                  <div class="mini-metrics-row">
+                    <div class="mm-cell"><span>等多久出字</span><strong id="inlineTtft">3.8 s</strong></div>
+                    <div class="mm-cell"><span>脑内草稿开销</span><strong id="inlineShare" style="color:var(--amber)">92% (4.2K词)</strong></div>
+                    <div class="mm-cell"><span>一次做对率</span><strong id="inlineAcc" style="color:var(--emerald)">91%</strong></div>
+                  </div>
+                  <button class="load-more-btn" id="saveThinkExpNoteBtn" type="button" style="margin-top:8px;padding:7px 10px;color:var(--emerald);border-color:var(--emerald-border);background:var(--emerald-soft);">📌 保存当前思考档位实验结论到「我的」</button>
+                </section>
+              </div>
+
+              <!-- 关卡 02：四大模态生成引擎 -->
+              <div data-lab-group="modality">
+                <div class="section-head">
+                  <h2>关卡 02 · 文本 / 图像 / 视频 / 语音底层差异</h2>
+                  <button class="section-link" data-open-lab="modality" type="button">进引擎动画舱 →</button>
+                </div>
+                <div class="mod-bento">
+                  <article class="card card-interactive mod-tile" data-open-lab="modality" data-init-mod="text">
+                    <div>
+                      <span class="badge badge-amber">1D Token 序列</span>
+                      <h3 style="margin-top:5px;">文本大模型 (LLM)</h3>
+                      <p>自回归逐词概率接龙，温度决定稳妥或发散，按百万 Token 计费。</p>
+                    </div>
+                    <span class="section-link">注意力采样动画 →</span>
+                  </article>
+                  <article class="card card-interactive mod-tile" data-open-lab="modality" data-init-mod="image">
+                    <div>
+                      <span class="badge badge-emerald">2D 潜空间网格</span>
+                      <h3 style="margin-top:5px;">图像生成 (流匹配)</h3>
+                      <p>整幅画布从随机高斯噪点全局同步去噪浮现，按张或像素Token计费。</p>
+                    </div>
+                    <span class="section-link">拖去噪滑块实验 →</span>
+                  </article>
+                  <article class="card card-interactive mod-tile" data-open-lab="modality" data-init-mod="video">
+                    <div>
+                      <span class="badge badge-cyan">3D 时空块 DiT</span>
+                      <h3 style="margin-top:5px;">视频与世界模型</h3>
+                      <p>跨百帧三维时空块联合去噪，锁住物理抛物线与同步音轨，按秒计费。</p>
+                    </div>
+                    <span class="section-link">对比 2D 闪烁反例 →</span>
+                  </article>
+                  <article class="card card-interactive mod-tile" data-open-lab="modality" data-init-mod="audio">
+                    <div>
+                      <span class="badge badge-coral">端到端声学流</span>
+                      <h3 style="margin-top:5px;">原生语音 Omni</h3>
+                      <p>跳过转文字三段级联，300ms 实时打断并保留笑声与叹气情绪。</p>
+                    </div>
+                    <span class="section-link">对比传统级联延迟 →</span>
+                  </article>
+                </div>
+              </div>
+
+              <!-- 关卡 03：协议历史与流向对比 -->
+              <div data-lab-group="protocol">
+                <div class="section-head">
+                  <h2>
+                    <span>关卡 03 · 协议演进历史与报文区别</span>
+                    <span class="badge badge-cyan">数据包动画</span>
+                  </h2>
+                </div>
+                <article class="card card-interactive topic-feature-card" data-open-lab="protocol" data-hotspot>
+                  <div class="tf-head">
+                    <span class="badge badge-cyan">L1 推理状态 · L2 MCP 工具 · L3 A2A 协作</span>
+                    <span class="section-link">点开流向动画 →</span>
+                  </div>
+                  <h3 class="tf-title">从 Chat Completions 到 Responses、Messages、MCP 与 A2A</h3>
+                  <p class="tf-desc">用脉冲流向动画看懂服务端状态托管、95% 缓存锚点，以及为什么查数据库用 MCP、跨部门派单独立智能体用 A2A。</p>
+                  <div class="tf-subpills">
+                    <span class="tf-subpill">Chat 对比 Responses</span>
+                    <span class="tf-subpill">Messages 缓存锚点</span>
+                    <span class="tf-subpill">MCP 对比 A2A</span>
+                    <span class="tf-subpill">产品协议栈拼装</span>
+                  </div>
+                </article>
+              </div>
+
+              <!-- 关卡 04：MoE 与 KV 缓存 -->
+              <div data-lab-group="reasoning">
+                <div class="section-head">
+                  <h2>关卡 04 · 万亿参数模型为什么能卖美分价？</h2>
+                </div>
+                <article class="card card-interactive topic-feature-card" data-open-lab="moe">
+                  <div class="tf-head">
+                    <span class="badge badge-emerald">MoE 稀疏路由 + KV 前缀缓存</span>
+                    <span class="section-link">进路由器动画 →</span>
+                  </div>
+                  <h3 class="tf-title">如 MiniMax M4 (2.74T总参/66B激活) 与 Qwen4 (35B/3B) 的秘密</h3>
+                  <p class="tf-desc">亲手发送代码或算术指令，看门控 Router 如何只唤醒局部专家干活，并跳过 90% 重复历史上下文重算。</p>
+                </article>
+              </div>
+
+              <!-- 关卡 05：演进编年史 -->
+              <div data-lab-group="protocol">
+                <div class="section-head">
+                  <h2>关卡 05 · AI 范式跃迁编年史 (2017 -> 2026)</h2>
+                </div>
+                <div class="era-rail" id="eraTimelineRail"></div>
+              </div>
+            </div>
+
+            <!-- ==================== TAB 3: 造项目（主舞台：直连 code.clawdrouter.com 对话生成二级域名应用 + 拆解与管项目锦囊） ==================== -->
+            <div class="tab-view" id="view-playbook">
+              <header class="page-hero-mini">
+                <h1>对话造项目与管理锦囊</h1>
+                <p>像聊天一样直连 code.clawdrouter.com 生成二级域名应用，附拆解与防失忆技巧</p>
+              </header>
+
+              <div class="seg-bar" id="playbookSubNav" data-hotspot>
+                <button class="seg-btn active" data-psub="clawd" type="button">🚀 对话建站</button>
+                <button class="seg-btn" data-psub="build" type="button">5步学拆解</button>
+                <button class="seg-btn" data-psub="manage" type="button">AI管项目</button>
+                <button class="seg-btn" data-psub="kit" type="button">神提问锦囊</button>
+              </div>
+
+              <!-- 子视图 0（默认主舞台）：直连 Xmind Code (code.clawdrouter.com) 对话创建并生成二级域名在线应用 -->
+              <div class="subview-pane active" id="psub-clawd">
+                <div id="clawdRealProjectLabSection">
+                  <section class="clawd-workbench-card" id="clawdWorkbenchMount" data-hotspot></section>
+
+                  <div class="section-head" style="margin-top:10px;">
+                    <h2>
+                      <span>项目广场 · 已上线真实二级域名应用</span>
+                    </h2>
+                    <span style="font-size:10.2px;color:var(--ink-3);" id="clawdShowcaseSyncLabel">线上真实二级域名案例</span>
+                  </div>
+                  <div class="clawd-showcase-rail" id="clawdLiveShowcaseRail"></div>
+                </div>
+              </div>
+
+              <!-- 子视图 1：全 SVG 动画交互 · 如何用 AI 从 0 到 1 开发一个完整项目 -->
+              <div class="subview-pane" id="psub-build">
+                <section class="card" style="padding:11px 12px;" data-hotspot>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                    <strong style="font-size:12.8px;">选一个你想让 AI 做的项目：</strong>
+                    <div class="mode-pill-switch" id="pbBuildModeSwitch">
+                      <button class="mps-btn active" data-bmode="step" type="button">分步盖楼(稳)</button>
+                      <button class="mps-btn" data-bmode="mess" type="button">乱提要求(塌)</button>
+                    </div>
+                  </div>
+
+                  <div class="h-scroll-tags" id="pbBlueprintTabs" style="margin-top:6px;">
+                    <button class="mini-tag active" data-pbproj="app" type="button">📱 个人记账小程序</button>
+                    <button class="mini-tag" data-pbproj="web" type="button">🎨 AI 修图收款网站</button>
+                    <button class="mini-tag" data-pbproj="bot" type="button">🤖 24h 自动客服助手</button>
+                  </div>
+
+                  <form class="creator-input-row" id="customProjForm" style="margin-top:5px;margin-bottom:4px;">
+                    <input id="customProjInput" type="text" placeholder="或输入你自己的项目名：如 宠物寄养预约小程序..." autocomplete="off" />
+                    <button class="mini-tag active" type="submit" style="border-radius:9px;padding:0 10px;">套用项目</button>
+                  </form>
+
+                  <!-- 5 步点按控制器 -->
+                  <div class="step-dots-5" id="pbStepButtons">
+                    <button class="s5-btn active" data-bstep="0" type="button"><b>01</b><span>先聊蓝图</span></button>
+                    <button class="s5-btn" data-bstep="1" type="button"><b>02</b><span>搭空骨架</span></button>
+                    <button class="s5-btn" data-bstep="2" type="button"><b>03</b><span>逐块拼装</span></button>
+                    <button class="s5-btn" data-bstep="3" type="button"><b>04</b><span>换AI捉虫</span></button>
+                    <button class="s5-btn" data-bstep="4" type="button"><b>05</b><span>点亮上线</span></button>
+                  </div>
+
+                  <!-- 核心 SVG 动态拼装车间舞台 -->
+                  <div class="svg-stage-box" id="svgBuildStageMount"></div>
+
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px;">
+                    <span id="pbStepBadgeTitle" style="font-size:12px;font-weight:760;color:var(--ink-1);"></span>
+                    <button class="section-link" id="pbNextStepBtn" type="button">▶ 让 AI 执行下一步</button>
+                  </div>
+
+                  <div class="plain-tip-pill" id="pbStepPlainTip"></div>
+
+                  <div class="prompt-ready-box">
+                    <p id="pbStepStarterPrompt"></p>
+                    <button class="search-btn" id="copyBuildStepPromptBtn" type="button" style="flex-shrink:0;">复制发给AI</button>
+                  </div>
+                  <button class="btn-block" id="saveProjectPlanToMeBtn" type="button" style="background:var(--emerald);margin-top:8px;">★ 保存这套 5 步项目方案到「我的」</button>
+                  <button class="btn-block" id="launchRealProjectFromPlaybookBtn" type="button" style="background:#0B5E42;margin-top:6px;">🚀 直接用该项目切到「对话建站」生成二级域名 →</button>
+                </section>
+              </div>
+
+              <!-- 子视图 2：全 SVG 动画交互 · 如何用 AI 管理项目（切积木拆单 · 防失忆交接本 · 红绿灯放行） -->
+              <div class="subview-pane" id="psub-manage">
+                <!-- 动画 1：AI 切蛋糕拆单机 -->
+                <section class="card" style="padding:11px 12px;margin-bottom:10px;" data-hotspot>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong style="font-size:12.8px;">1. 管进度：让 AI 把大目标切成小积木</strong>
+                    <button class="section-link" id="wbsSliceAnimBtn" type="button">▶ 点积木推进完成</button>
+                  </div>
+                  <div class="svg-stage-box" id="svgWbsStageMount"></div>
+                  <div class="plain-tip-pill" style="background:var(--cyan-soft);border-color:var(--cyan-border);">
+                    <span>💡</span>
+                    <span>别让 AI 一口气做三天的大活！让它拆成 <b>30 分钟一块的小积木</b>，每做完一块打勾验收再做下一块。</span>
+                  </div>
+                </section>
+
+                <!-- 动画 2：防 AI 失忆交接本小剧场 -->
+                <section class="card" style="padding:11px 12px;margin-bottom:10px;" data-hotspot>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                    <strong style="font-size:12.8px;">2. 防失忆：跨窗口「项目交接本」动画</strong>
+                    <div class="mode-pill-switch" id="memAnimSwitch">
+                      <button class="mps-btn active" data-manim="note" type="button">带交接本(稳)</button>
+                      <button class="mps-btn" data-manim="forget" type="button">无交接本(忘)</button>
+                    </div>
+                  </div>
+                  <div class="svg-stage-box" id="svgMemoryStageMount"></div>
+                  <p id="memAnimCaption" style="font-size:11.2px;color:var(--ink-2);line-height:1.45;"></p>
+                </section>
+
+                <!-- 动画 3：红绿灯安全门（哪些自动跑，哪些等你点头） -->
+                <section class="card" style="padding:11px 12px;" data-hotspot>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                    <strong style="font-size:12.8px;">3. 管风险：红绿灯安全门（重大动作等你点头）</strong>
+                    <button class="search-btn" id="approveGateAnimBtn" type="button">🚦 点此批准抬杆</button>
+                  </div>
+                  <div class="svg-stage-box" id="svgGateStageMount"></div>
+                  <p style="font-size:11px;color:var(--ink-3);">日常写稿查错走上方绿灯全自动；涉及删数据、扣款、正式发版自动在下方红灯停住，等你点批准才放行。</p>
+                </section>
+              </div>
+
+              <!-- 子视图 3：立刻把 AI 用起来 · 烂提问变神提问改装台 + 按事找AI罗盘 + 成本图解 -->
+              <div class="subview-pane" id="psub-kit">
+                <!-- 新增：烂提问 -> 神提问 互动动画改装台 -->
+                <section class="card" style="padding:11px 12px;margin-bottom:10px;" data-hotspot>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                    <strong style="font-size:13px;">🪄 烂提问 -> 神提问 互动改装台</strong>
+                    <button class="section-link" id="openCompassFromKitBtn" type="button">🧭 按事找免费AI →</button>
+                  </div>
+                  <div class="h-scroll-tags" id="badPromptSceneTabs" style="margin-top:5px;">
+                    <button class="mini-tag active" data-bps="summary" type="button">写年终总结</button>
+                    <button class="mini-tag" data-bps="travel" type="button">做家庭旅游攻略</button>
+                    <button class="mini-tag" data-bps="email" type="button">高情商催款沟通</button>
+                  </div>
+                  <div style="font-size:10.6px;color:var(--ink-3);margin-top:4px;">点亮下方 3 个改装开关，看 AI 回答质量如何从套话变精品：</div>
+                  <div class="prompt-magic-switches" id="promptMagicSwitches">
+                    <button class="pm-switch on" data-pmsw="role" type="button">✓ + 赋予专家视角</button>
+                    <button class="pm-switch on" data-pmsw="fmt" type="button">✓ + 锁定清晰结构</button>
+                    <button class="pm-switch" data-pmsw="ban" type="button">+ 严禁空话爹味</button>
+                  </div>
+                  <div class="svg-stage-box" id="svgPromptMakeoverMount"></div>
+                  <div class="card" style="padding:8.5px 10px;background:var(--bg-elevated);font-size:11.3px;line-height:1.48;color:var(--ink-1);" id="upgradedPromptBox"></div>
+                  <button class="btn-block" id="copyUpgradedPromptBtn" type="button" style="margin-top:8px;background:var(--emerald);">📋 复制改装后的神提问到微信剪贴板</button>
+                </section>
+
+                <section class="card" style="padding:11px 12px;margin-bottom:10px;" data-hotspot>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <strong style="font-size:13px;">点一下你想做的事，立刻拿走第一句指令</strong>
+                    <span class="badge badge-emerald">零术语直接用</span>
+                  </div>
+                  <div class="h-scroll-tags" id="quickGoalTabs" style="padding-top:0;margin-bottom:7px;">
+                    <button class="mini-tag active" data-qgoal="anim" type="button">✨ 做个网页小动画</button>
+                    <button class="mini-tag" data-qgoal="tool" type="button">🛠️ 从零做个小工具</button>
+                    <button class="mini-tag" data-qgoal="plan" type="button">📋 拆解管理新项目</button>
+                    <button class="mini-tag" data-qgoal="handover" type="button">📒 生成防失忆交接单</button>
+                  </div>
+                  <div class="svg-stage-box" id="svgQuickRecipeMount"></div>
+                  <div class="card" style="padding:9px 11px;background:var(--bg-elevated);font-size:11.5px;line-height:1.5;color:var(--ink-1);" id="quickGoalPromptCard"></div>
+                  <button class="btn-block" id="copyQuickGoalBtn" type="button">📋 一键复制这段话，现在就去发给 AI</button>
+                </section>
+
+                <!-- 直观成本图解：用 AI 做完一个项目到底要花多少钱？ -->
+                <section class="card" style="padding:11px 12px;" data-hotspot>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <strong style="font-size:12.8px;">用 AI 做完一整个项目要花多少钱？</strong>
+                    <span class="badge badge-amber" id="kitTotalCostBadge">比想象便宜得多</span>
+                  </div>
+                  <div class="seg-bar" id="kitScaleTabs" style="margin-bottom:8px;">
+                    <button class="seg-btn active" data-kscale="mini" type="button">做个小工具 (1天)</button>
+                    <button class="seg-btn" data-kscale="app" type="button">做个完整App (2周)</button>
+                    <button class="seg-btn" data-kscale="team" type="button">团队商用系统 (1月)</button>
+                  </div>
+                  <div class="svg-stage-box" id="svgCostCompareMount" style="margin-top:0;"></div>
+                </section>
+              </div>
+            </div>
+
+            <!-- ==================== TAB 4: 模型库（超详实全字段移动卡片库 · 算账 · 雷达PK） ==================== -->
+            <div class="tab-view" id="view-models">
+              <header class="page-hero-mini">
+                <h1>全球大模型发布追踪库</h1>
+                <p>涵盖精确发版日、输入输出模态、思考档位、上下文体感与细分价格</p>
+              </header>
+
+              <div class="seg-bar" id="modelsSubNav" data-hotspot>
+                <button class="seg-btn active" data-msub="directory" type="button">全规格目录</button>
+                <button class="seg-btn" data-msub="calculator" type="button">算账·选型处方</button>
+                <button class="seg-btn" data-msub="arena" type="button">雷达PK·盲测</button>
+              </div>
+
+              <!-- 子视图 1：超详实全规格模型追踪目录 -->
+              <div class="subview-pane active" id="msub-directory">
+                <div class="live-sync-strip" id="openApiHubBanner" role="button" tabindex="0" data-hotspot>
+                  <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+                    <span class="pulse-dot-sm"></span>
+                    <span id="liveSyncStatusText" style="font-weight:680;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">正在直连 OpenRouter + models.dev 实时同步...</span>
+                  </div>
+                  <span style="color:var(--emerald);font-weight:750;flex-shrink:0;">数据源 →</span>
+                </div>
+
+                <div class="kpi-quad">
+                  <div class="kpi-mini"><strong id="kpiTotal">20</strong><span>实时收录模型</span></div>
+                  <div class="kpi-mini"><strong id="kpiVendors">11</strong><span>覆盖厂商</span></div>
+                  <div class="kpi-mini"><strong id="kpiCn" style="color:var(--amber)">8</strong><span>国内模型</span></div>
+                  <div class="kpi-mini"><strong id="kpiOpen" style="color:var(--emerald)">6</strong><span>开源权重</span></div>
+                </div>
+
+                <!-- 实时无门槛搜索（零付费墙！） -->
+                <div class="search-box" style="margin-bottom:6px;">
+                  <svg class="icon icon-sm" style="color:var(--ink-3)" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input id="dirSearchInput" type="text" placeholder="搜全部实时模型名、厂商、看视频、开源..." autocomplete="off" />
+                  <span class="tabular" id="dirMatchCount" style="font-size:10.5px;color:var(--ink-3)">20 款</span>
+                </div>
+
+                <!-- 按地区与能力筛选胶囊 -->
+                <div class="h-scroll-tags" id="dirFilterPills" style="padding-top:2px;">
+                  <button class="mini-tag active" data-dfilt="all" type="button">全部</button>
+                  <button class="mini-tag" data-dfilt="bench" type="button">已评测 (AA跑分)</button>
+                  <button class="mini-tag" data-dfilt="cn" type="button">国内厂商</button>
+                  <button class="mini-tag" data-dfilt="global" type="button">海外厂商</button>
+                  <button class="mini-tag" data-dfilt="open" type="button">开源权重</button>
+                  <button class="mini-tag" data-dfilt="omni" type="button">音视全模态</button>
+                  <button class="mini-tag" data-dfilt="genmedia" type="button">图像/视频生成</button>
+                  <button class="mini-tag" data-dfilt="cheap" type="button">免费与地板价</button>
+                </div>
+
+                <!-- 7种排序维度胶囊（新增极速吐字与少瞎编排序） -->
+                <div class="h-scroll-tags" id="dirSortPills" style="padding-top:4px;">
+                  <button class="mini-tag active" data-dsort="newest" type="button">按最新发布 ↓</button>
+                  <button class="mini-tag" data-dsort="smart" type="button">最聪明 ↓</button>
+                  <button class="mini-tag" data-dsort="fast" type="button">吐字最快 ↓</button>
+                  <button class="mini-tag" data-dsort="honest" type="button">少瞎编最稳 ↓</button>
+                  <button class="mini-tag" data-dsort="code" type="button">最会编程 ↓</button>
+                  <button class="mini-tag" data-dsort="memory" type="button">记性最好 ↓</button>
+                  <button class="mini-tag" data-dsort="cheap" type="button">最便宜 ↑</button>
+                </div>
+
+                <!-- 移动端原生全规格卡片流 -->
+                <div class="model-cards-stack" id="modelCardsContainer"></div>
+              </div>
+
+              <!-- 子视图 2：智能选型处方 + 真实账单计算器 -->
+              <div class="subview-pane" id="msub-calculator">
+                <section class="card advisor-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                    <strong style="font-size:13px;">3 秒场景选型处方签</strong>
+                    <span class="badge badge-emerald" id="rxPrefBadge">偏好：均衡主力</span>
+                  </div>
+                  <div class="h-scroll-tags" id="rxTaskTabs" style="padding-top:2px;">
+                    <button class="mini-tag active" data-rx="coding" type="button">复杂代码重构</button>
+                    <button class="mini-tag" data-rx="longdoc" type="button">百万字长文档</button>
+                    <button class="mini-tag" data-rx="highqps" type="button">高并发分类清洗</button>
+                    <button class="mini-tag" data-rx="shortvid" type="button">商业短视频生成</button>
+                  </div>
+                  <div class="rx-output" id="rxOutputBox"></div>
+                </section>
+
+                <section class="card bill-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <strong style="font-size:13.2px;">API 真实账单模拟器 (含缓存读写)</strong>
+                    <div class="mode-pill-switch" id="curSwitch">
+                      <button class="mps-btn active" data-cur="USD" type="button">USD $</button>
+                      <button class="mps-btn" data-cur="CNY" type="button">CNY ¥</button>
+                    </div>
+                  </div>
+                  <div class="h-scroll-tags" id="billPresetBar" style="padding-top:0;">
+                    <button class="mini-tag active" data-bpre="agent" type="button">Agent 100轮改码</button>
+                    <button class="mini-tag" data-bpre="book" type="button">读1部《三体》全集</button>
+                    <button class="mini-tag" data-bpre="saas" type="button">千人日活月账单</button>
+                    <button class="mini-tag" data-bpre="deep" type="button">极限思考科研</button>
+                  </div>
+                  <div class="m-slider-row">
+                    <div class="m-slider-top"><span>输入规模 (Input Tokens)</span><b id="mInLabel">4.0 M</b></div>
+                    <input id="mInRange" type="range" min="0.2" max="60" step="0.2" value="4.0" />
+                  </div>
+                  <div class="m-slider-row">
+                    <div class="m-slider-top"><span>输出 + 隐藏思考 (高溢价区)</span><b id="mOutLabel">0.60 M</b></div>
+                    <input id="mOutRange" type="range" min="0.02" max="15" step="0.02" value="0.60" />
+                  </div>
+                  <div class="m-slider-row">
+                    <div class="m-slider-top"><span>缓存读取命中率 (最高省 95%)</span><b id="mCacheLabel">85%</b></div>
+                    <input id="mCacheRange" type="range" min="0" max="95" step="5" value="85" />
+                  </div>
+                  <div class="m-price-list" id="mobilePriceList"></div>
+                </section>
+              </div>
+
+              <!-- 子视图 3：五维雷达 PK + 匿名双盲擂台 -->
+              <div class="subview-pane" id="msub-arena">
+                <section class="card pk-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+                    <strong style="font-size:13.2px;">任意双模型五维雷达对决</strong>
+                    <span class="badge badge-amber">突破无PK限制</span>
+                  </div>
+                  <div class="pk-selects">
+                    <select class="pk-select" id="pkModelA" aria-label="对决模型 A"></select>
+                    <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-3);font-weight:750">VS</span>
+                    <select class="pk-select" id="pkModelB" aria-label="对决模型 B"></select>
+                  </div>
+                  <div class="radar-canvas-box"><canvas id="pkRadarCanvas"></canvas></div>
+                  <p id="pkVerdictText" style="font-size:11.3px;color:var(--ink-2);margin-top:7px;line-height:1.46;"></p>
+                </section>
+
+                <!-- 新增 1：双模型实时打字赛跑动画器（联动上方选中的 PK 模型 A 与 B） -->
+                <section class="card" style="padding:11px 12px;margin-top:10px;" data-hotspot>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                    <strong style="font-size:12.8px;">⚡ 双模型真实吐字流速赛跑</strong>
+                    <button class="search-btn" id="startSpeedRaceBtn" type="button">🏁 点此发令开跑</button>
+                  </div>
+                  <p style="font-size:10.8px;color:var(--ink-3);margin-top:2px;">按上方两款模型的真实首字等待 (TTFT) 与每秒吐字数现场蹦字对比：</p>
+                  <div id="pkSpeedRaceArena"></div>
+                </section>
+
+                <!-- 新增 2：同题动态 SVG 作品审美橱窗（眼见为实对比不同档位模型画出的作品） -->
+                <section class="card" style="padding:11px 12px;margin-top:10px;" data-hotspot>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <strong style="font-size:12.8px;">🎨 同题作品橱窗：画「周末露营动态天气卡」</strong>
+                    <span class="badge badge-emerald">眼见为实</span>
+                  </div>
+                  <div class="seg-bar" id="showcaseTierTabs" style="margin-bottom:6px;">
+                    <button class="seg-btn" data-showtier="lite" type="button">轻量小模型直出</button>
+                    <button class="seg-btn" data-showtier="mid" type="button">主流均衡模型</button>
+                    <button class="seg-btn active" data-showtier="top" type="button">高审美旗舰思考</button>
+                  </div>
+                  <div class="svg-stage-box" id="svgShowcaseMount"></div>
+                  <p id="showcaseVerdictNote" style="font-size:11px;color:var(--ink-2);line-height:1.44;"></p>
+                </section>
+
+                <div class="section-head">
+                  <h2><span>每日匿名双盲擂台</span><span class="badge badge-cyan">投完揭晓真身</span></h2>
+                  <button class="section-link" id="nextArenaBtn" type="button">换一题 ↻</button>
+                </div>
+                <section class="card arena-card" id="arenaCard"></section>
+              </div>
+            </div>
+
+            <!-- ==================== TAB 4: 我的（订阅提醒 · 预算偏好 · 通关徽章 · 收藏夹） ==================== -->
+            <div class="tab-view" id="view-me">
+              <header class="page-hero-mini">
+                <h1>我的前沿追踪台</h1>
+                <p>管理厂商发版提醒、算力选型偏好与已关注的模型档案</p>
+              </header>
+
+              <section class="card profile-card">
+                <div class="profile-left">
+                  <div class="avatar-circle">方</div>
+                  <div class="profile-info">
+                    <h2>林知夏</h2>
+                    <p>AI 产品架构与多模态前沿追踪者</p>
+                  </div>
+                </div>
+                <span class="badge badge-amber" id="meLevelBadge">洞察者 Lv.2</span>
+              </section>
+
+              <section class="stats-asymmetric">
+                <div class="stat-hero-tile" id="openKnowledgeMapCard" role="button" tabindex="0">
+                  <span class="badge" style="background:rgba(255,255,255,0.2);color:#FFFFFF;width:fit-content">点此查看 6 大通关图谱</span>
+                  <div>
+                    <div class="big-num"><span id="meUnlockedNum">1</span> / 6</div>
+                    <div style="font-size:11.2px;opacity:0.92;margin-top:4px;display:flex;justify-content:space-between;">
+                      <span>已解锁原理与工程实战关卡</span><span>→</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="stat-stack">
+                  <div class="card stat-small-tile"><span>已存实验作品</span><strong id="meVaultCount" style="color:var(--emerald)">1</strong></div>
+                  <div class="card stat-small-tile"><span>发版订阅厂商</span><strong id="meSubCount">3</strong></div>
+                </div>
+              </section>
+
+              <div class="section-head">
+                <h2>
+                  <span>我部署的二级域名在线应用</span>
+                  <span class="badge badge-emerald">code.clawdrouter.com</span>
+                </h2>
+                <button class="section-link" data-jump-clawd-lab="1" type="button">+ 对话新建项目</button>
+              </div>
+              <section class="card" style="padding:10px 11px;margin-bottom:10px;" id="meDeployedAppsBox"></section>
+
+              <div class="section-head">
+                <h2>
+                  <span>我的图解动画与项目方案库</span>
+                  <span class="badge badge-emerald">本地自动保存</span>
+                </h2>
+                <button class="section-link" data-jump-tab="lab" type="button">+ 去图解做动画</button>
+              </div>
+              <section class="card" style="padding:10px 11px;" id="meLabVaultBox"></section>
+
+              <div class="section-head"><h2>我的默认选型偏好（联动模型库处方）</h2></div>
+              <section class="card" style="padding:10px 12px;">
+                <div class="seg-bar" id="budgetPrefBar" style="margin-bottom:5px;">
+                  <button class="seg-btn" data-bpref="saving" type="button">极致省钱优先</button>
+                  <button class="seg-btn active" data-bpref="balanced" type="button">均衡主力优先</button>
+                  <button class="seg-btn" data-bpref="maxiq" type="button">天花板智商优先</button>
+                </div>
+                <p id="budgetPrefNote" style="font-size:11px;color:var(--ink-3);">当前策略：日常主力采用 $2/$10 均衡档配合缓存，疑难节点动态切顶配。</p>
+              </section>
+
+              <div class="section-head">
+                <h2>厂商发版与微信服务通知推送</h2>
+                <button class="section-link" id="wxSubscribePushBtn" type="button">🔔 开启微信通知</button>
+              </div>
+              <div class="sub-switch-list" id="vendorSubList"></div>
+
+              <div class="section-head">
+                <h2>我的关注模型与收藏情报</h2>
+                <button class="section-link" data-jump-tab="models" type="button">去模型库 →</button>
+              </div>
+              <section class="card" style="padding:11px 12px;" id="meSavedBox"></section>
+            </div>
+
+          </div>
+
+          <!-- ==================== 底部 5-Tab 一级导航栏 ==================== -->
+          <nav class="bottom-nav" aria-label="移动端主导航">
+            <button class="nav-btn active" data-tab="feed" type="button">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              <span>情报</span>
+            </button>
+            <button class="nav-btn" data-tab="lab" type="button">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2.5"/><polygon points="10 8.5 15.5 11 10 13.5 10 8.5"/><path d="M8 21h8"/></svg>
+              <span>图解</span>
+            </button>
+            <button class="nav-btn" data-tab="playbook" type="button">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              <span>造项目</span>
+            </button>
+            <button class="nav-btn" data-tab="models" type="button">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+              <span>模型库</span>
+            </button>
+            <button class="nav-btn" data-tab="me" type="button">
+              <span class="nav-count-dot" id="meNavVaultBadge">1</span>
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              <span>我的</span>
+            </button>
+          </nav>
+
+          <!-- ==================== 二级全屏滑入层（互动原理实验舱 + 单模型全景详情档案页） ==================== -->
+          <section class="lab-overlay" id="labOverlay" aria-hidden="true">
+            <div class="lab-topbar">
+              <button class="back-btn" id="closeLabBtn" type="button" aria-label="返回">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              </button>
+              <div class="lab-title" id="labOverlayTitle">详情视图</div>
+              <span class="badge badge-amber" id="labOverlayBadge">DETAIL</span>
+            </div>
+            <div class="lab-body" id="labOverlayBody"></div>
+          </section>
+
+          <!-- ==================== 通用底部上滑抽屉弹窗 ==================== -->
+          <div class="modal-backdrop" id="modalBackdrop">
+            <div class="modal-sheet" id="modalSheet" role="dialog" aria-modal="true">
+              <div class="sheet-handle"></div>
+              <div id="modalContent"></div>
+            </div>
+          </div>
+
+          <div class="home-indicator"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+
+  <!-- 模块化脚本按依赖顺序加载（同时兼容本地 HTTP 服务与 file:// 直接打开） -->
+  <script src="./ai-pulse/js/01-state-seeds.js"></script>
+  <script src="./ai-pulse/js/02-feed-news.js"></script>
+  <script src="./ai-pulse/js/03-models-catalog.js"></script>
+  <script src="./ai-pulse/js/04-models-arena.js"></script>
+  <script src="./ai-pulse/js/05-lab-science.js"></script>
+  <script src="./ai-pulse/js/06-creator-playbook.js"></script>
+  <script src="./ai-pulse/js/07-app-router.js"></script>
+  <script src="./ai-pulse/js/08-wechat-miniapp.js"></script>
+  <script src="./ai-pulse/js/09-clawd-project-lab.js"></script>
+</body>
+</html>

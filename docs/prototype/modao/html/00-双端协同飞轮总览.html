@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><title>00 双端协同飞轮总览</title><style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 390px; min-height: 844px; margin: 0 auto; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background: #F6F3EC; color: #171D1A; display: flex; flex-direction: column; }
+  .status { height: 42px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 700; }
+  .island { width: 90px; height: 22px; border-radius: 99px; background: #0B0F0D; }
+  .main { flex: 1; padding: 10px 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .hero { background: #121816; color: #FFFDF9; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .badge { display: inline-block; width: fit-content; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: #E3EFE9; color: #1D5E4C; }
+  .badge-amber { background: #FBF0E7; color: #C7592B; }
+  .card { background: #FFFDF9; border: 1px solid rgba(25,42,34,0.11); border-radius: 15px; padding: 13px 15px; display: flex; flex-direction: column; gap: 7px; }
+  .step-row { display: flex; align-items: flex-start; gap: 10px; }
+  .num { width: 22px; height: 22px; border-radius: 7px; background: #1D5E4C; color: #FFFDF9; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .num-amber { background: #C7592B; }
+  .num-dark { background: #121816; }
+  .btn { display: flex; align-items: center; justify-content: center; border-radius: 99px; padding: 12px 16px; font-size: 13.5px; font-weight: 700; background: #1D5E4C; color: #FFFDF9; text-align: center; margin-top: auto; }
+</style></head><body><div class="status"><span>09:41</span><div class="island"></div><span>5G · 88%</span></div>
+  <div class="main">
+    <div class="hero">
+      <span class="badge" style="background:#1D5E4C;color:#FFFDF9">双端产品协同架构 · 消费池 + 工作台</span>
+      <div style="font-size:18px;font-weight:700;line-height:1.35">小方格 AI × Xmind Code</div>
+      <div style="font-size:12px;color:#B8C7C0;line-height:1.55">短视频只能看不能动；Xmind Code 直接面向普通学生存在「空白输入框门槛」。小方格用现成校园互动卡承接高频流量，再将改装需求无缝输送至 Code 建站。</div>
+    </div>
+
+    <div class="card" style="border-left:3.5px solid #1D5E4C">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong style="font-size:14px;color:#1D5E4C">小方格 AI（前端高频流量池）</strong>
+        <span class="badge">留住 90% 学生</span>
+      </div>
+      <div style="font-size:12px;color:#46504B;line-height:1.55">承接短视频口令（如 FC09），免安装直接翻期末闪卡、拖物理实验滑块、看 1 分钟人话 AI 日报、收进口袋反复刷。</div>
+    </div>
+
+    <div class="card" style="border-left:3.5px solid #C7592B">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong style="font-size:14px;color:#C7592B">Xmind Code（后端应用工作台）</strong>
+        <span class="badge badge-amber">转化 10% 建站</span>
+      </div>
+      <div style="font-size:12px;color:#46504B;line-height:1.55">通过「改个同款」勾选替换科目或班级名单，自动拼好首条建站指令带入 Code，生成专属固定分享网址。</div>
+    </div>
+
+    <div class="card" style="background:#EFF6F2;border-color:rgba(29,94,76,0.25);gap:9px">
+      <strong style="font-size:13px;color:#1D5E4C">四步正循环转化飞轮</strong>
+      <div class="step-row"><div class="num">1</div><div style="font-size:12px;line-height:1.45"><strong>口令直达首页</strong>：短视频输口令秒开对应学科卡片</div></div>
+      <div class="step-row"><div class="num">2</div><div style="font-size:12px;line-height:1.45"><strong>现成作品即刷</strong>：零门槛体验价值，激发换题库诉求</div></div>
+      <div class="step-row"><div class="num num-amber">3</div><div style="font-size:12px;line-height:1.45"><strong>轻改同款抽屉</strong>：勾选替换内容，消除空白提问门槛</div></div>
+      <div class="step-row"><div class="num num-dark">4</div><div style="font-size:12px;line-height:1.45"><strong>Code 建站回流</strong>：发布固定网址，新作品分配口令反哺广场</div></div>
+    </div>
+
+    <div class="btn">进入产品交互原型（01 发现首页） →</div>
+  </div>
+</body></html>
