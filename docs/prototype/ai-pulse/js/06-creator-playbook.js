@@ -15,7 +15,7 @@ const LEGACY_VAULT_KEY = "prism_user_vault_v2";
 state.s2Scene = "rocket";
 state.s2CustomText = "";
 state.s2Dur = 2.0;
-state.s2Color = "#C85A1B";
+state.s2Color = "#0F6A4B";
 state.s2Tier = 2;
 state.s2StartAt = performance.now();
 state.customProjName = "";
@@ -91,43 +91,42 @@ function renderMeTab() {
   if (vaultBox) {
     const creationsHtml = state.savedCreations.length
       ? state.savedCreations.map(item => {
-          const tierNames = ["随口不思考", "浅想回弹", "深度思考精修"];
+          const tierNames = ["直出", "浅想", "深度精修"];
           return `
             <div class="vault-work-card">
               <div class="vault-svg-thumb">${item.svgMarkup}</div>
               <div style="min-width:0;">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
-                  <strong style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(item.title)}</strong>
-                  <span class="tabular" style="font-size:9.8px;color:var(--ink-3);flex-shrink:0;">${esc(item.createdAt)}</span>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                  <strong style="font-size:12.4px;color:var(--ink-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(item.title)}</strong>
+                  <span class="tabular" style="font-size:10px;color:var(--ink-3);flex-shrink:0;">${esc(item.createdAt)}</span>
                 </div>
-                <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:3px;">
-                  <span class="badge badge-amber">${item.dur}s 循环</span>
-                  <span class="badge badge-emerald">${tierNames[item.tier] || "精修"}</span>
-                </div>
-                <div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap;">
-                  <button class="mini-tag active" data-edit-creation="${esc(item.id)}" type="button" style="padding:2.5px 7px;font-size:10px;">▶ 重编</button>
-                  <button class="mini-tag" data-share-creation="${esc(item.id)}" type="button" style="padding:2.5px 7px;font-size:10px;color:var(--amber);border-color:var(--amber-border)">📤 晒微信</button>
-                  <button class="mini-tag" data-dl-creation="${esc(item.id)}" type="button" style="padding:2.5px 7px;font-size:10px;">⬇ SVG</button>
-                  <button class="mini-tag" data-del-creation="${esc(item.id)}" type="button" style="padding:2.5px 6px;font-size:10px;color:var(--coral)">✕</button>
+                <div style="font-size:10.6px;color:var(--ink-3);margin-top:2px;">${item.dur}s 循环 · ${tierNames[item.tier] || "精修"}</div>
+                <div style="display:flex;align-items:center;gap:6px;margin-top:7px;">
+                  <button class="me-mini-btn primary" data-edit-creation="${esc(item.id)}" type="button">重编</button>
+                  <button class="me-mini-btn" data-share-creation="${esc(item.id)}" type="button">分享</button>
+                  <button class="me-mini-btn" data-dl-creation="${esc(item.id)}" type="button">SVG</button>
+                  <button class="me-mini-btn icon-del" data-del-creation="${esc(item.id)}" type="button" title="删除" aria-label="删除">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                  </button>
                 </div>
               </div>
             </div>
           `;
         }).join("")
-      : `<div style="font-size:11.2px;color:var(--ink-3);padding:6px 2px;">还没有保存的 SVG 动画作品，去「图解」输入想法点保存即可留存！</div>`;
+      : `<div style="font-size:11.6px;color:var(--ink-3);padding:4px 0;">还没有保存的 SVG 作品，去「图解」创作后可存入这里。</div>`;
 
     const notesHtml = state.savedNotes.length
-      ? `<div style="font-size:11px;font-weight:700;color:var(--ink-3);margin:10px 0 5px;">已保存的实战项目方案与实验记录 (${state.savedNotes.length})</div>
-         <div style="display:flex;flex-direction:column;gap:6px;">
+      ? `<div class="me-sub-label" style="margin-top:12px;">实战方案与实验记录 (${state.savedNotes.length})</div>
+         <div class="me-flat-list">
            ${state.savedNotes.map(nt => `
-             <div class="card-interactive" data-open-note="${esc(nt.id)}" style="padding:8px 9.5px;background:var(--bg-elevated);border:1px solid var(--line);border-radius:9px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
-               <div style="min-width:0;">
-                 <strong style="font-size:11.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(nt.title)}</strong>
-                 <span style="font-size:10.3px;color:var(--ink-3);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(nt.summary)}</span>
+             <div class="me-flat-row" data-open-note="${esc(nt.id)}">
+               <div style="min-width:0;flex:1;">
+                 <strong>${esc(nt.title)}</strong>
+                 <span>${esc(nt.summary)}</span>
                </div>
-               <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
-                 <span style="font-size:10.5px;color:var(--emerald);font-weight:700;">查看 →</span>
-                 <button class="mini-tag" data-del-note="${esc(nt.id)}" type="button" style="padding:1px 6px;font-size:10px;color:var(--coral)">✕</button>
+               <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                 <span style="font-size:11px;color:var(--brand);font-weight:650;">查看</span>
+                 <button class="me-mini-btn danger" data-del-note="${esc(nt.id)}" type="button">✕</button>
                </div>
              </div>
            `).join("")}
@@ -135,15 +134,15 @@ function renderMeTab() {
       : "";
 
     vaultBox.innerHTML = `
-      <div style="font-size:11px;font-weight:700;color:var(--ink-3);margin-bottom:6px;">我亲手创作的动态 SVG 作品 (${state.savedCreations.length})</div>
-      <div style="display:flex;flex-direction:column;gap:7px;">${creationsHtml}</div>
+      <div class="me-sub-label">SVG 动画作品 (${state.savedCreations.length})</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">${creationsHtml}</div>
       ${notesHtml}
     `;
   }
 
   document.getElementById("vendorSubList").innerHTML = VENDOR_META.map(v => `
-    <div class="card sub-row">
-      <div><strong>${v.name}</strong><span>${v.sub}</span></div>
+    <div class="sub-row">
+      <div style="min-width:0;"><strong>${v.name}</strong><span>${v.sub}</span></div>
       <button class="ios-toggle ${state.vendorSubs[v.key] ? "on" : ""}" data-vsub="${v.key}" type="button" aria-label="切换${v.name}"></button>
     </div>
   `).join("");
@@ -151,18 +150,18 @@ function renderMeTab() {
   const savedModels = Array.from(state.starredModels).map(id => getModelById(id)).filter(Boolean);
   const savedNews = ACTIVE_NEWS_FEED.filter(n => state.bookmarks.has(n.id));
   document.getElementById("meSavedBox").innerHTML = `
-    <div style="font-size:11px;font-weight:700;color:var(--ink-3);margin-bottom:5px;">已关注模型档案 (${savedModels.length})</div>
-    <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px;">
-      ${savedModels.length ? savedModels.map(m => `<button class="mini-tag" data-open-model="${esc(m.id)}" type="button">★ ${esc(m.name)} (${esc(m.release.slice(5))})</button>`).join("") : '<span style="font-size:11px;color:var(--ink-3)">暂未关注模型</span>'}
+    <div class="me-sub-label">已关注模型 (${savedModels.length})</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+      ${savedModels.length ? savedModels.map(m => `<button class="mini-tag" data-open-model="${esc(m.id)}" type="button">${esc(m.name)}</button>`).join("") : '<span style="font-size:11.4px;color:var(--ink-3)">暂未关注模型</span>'}
     </div>
-    <div style="font-size:11px;font-weight:700;color:var(--ink-3);margin-bottom:5px;">已收藏热点与情报 (${savedNews.length})</div>
-    <div style="display:flex;flex-direction:column;gap:5px;">
+    <div class="me-sub-label">已收藏情报 (${savedNews.length})</div>
+    <div class="me-flat-list">
       ${savedNews.length ? savedNews.map(n => `
-        <div class="card-interactive" data-open-news="${esc(n.id)}" style="padding:7px 9px;background:var(--bg-elevated);border-radius:8px;font-size:11.3px;display:flex;justify-content:space-between;">
-          <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:255px;">${esc(n.title)}</span>
-          <span style="color:var(--amber);font-size:10.5px;font-weight:700;">查看</span>
+        <div class="me-flat-row" data-open-news="${esc(n.id)}">
+          <span style="font-size:12px;color:var(--ink-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;">${esc(n.title)}</span>
+          <span style="color:var(--brand);font-size:11px;font-weight:650;flex-shrink:0;">查看 ›</span>
         </div>
-      `).join("") : '<span style="font-size:11px;color:var(--ink-3)">暂无收藏情报</span>'}
+      `).join("") : '<span style="font-size:11.4px;color:var(--ink-3)">暂无收藏情报</span>'}
     </div>
   `;
 }
@@ -865,6 +864,7 @@ function renderQuickStarterKit() {
 
 function renderAllPlaybookViews() {
   if (typeof renderClawdWorkbench === "function") renderClawdWorkbench();
+  if (typeof renderOssSandbox === "function") renderOssSandbox();
   renderBuildProjectSvg();
   renderWbsSliceSvg();
   renderMemoryNoteSvg();
@@ -875,8 +875,13 @@ function renderAllPlaybookViews() {
 function switchPlaybookSubView(subId) {
   state.playbookSub = subId;
   state.unlockedLabs.add("playbook");
-  document.querySelectorAll("#playbookSubNav .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.psub === subId));
-  document.querySelectorAll("#view-playbook .subview-pane").forEach(p => p.classList.toggle("active", p.id === "psub-" + subId));
+  document.querySelectorAll("#playbookSubNav [data-psub]").forEach(b => b.classList.toggle("active", b.dataset.psub === subId));
+  document.querySelectorAll("#view-playbook > .subview-pane").forEach(p => p.classList.toggle("active", p.id === "psub-" + subId));
+  const wxTitle = document.getElementById("wxNavTitle");
+  if (wxTitle && state.activeTab === "playbook") {
+    wxTitle.textContent = subId === "oss" ? "开源试跑 · GitHub 沙箱" : "造项目";
+  }
   renderAllPlaybookViews();
   renderMeTab();
+  if (typeof updateSideStatus === "function") updateSideStatus();
 }

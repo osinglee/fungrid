@@ -595,8 +595,8 @@ function renderMeDeployedApps() {
           <strong style="font-size:12.5px;display:block;">${esc(p.title)}</strong>
           <span style="font-family:var(--font-mono);font-size:10px;color:var(--ink-3);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(url.replace("https://", ""))}</span>
         </div>
-        <button class="mini-tag" data-pj-open="${esc(p.projectId)}" type="button">继续聊</button>
-        <button class="mini-tag active" data-clawd-open-full="${esc(p.projectId)}" type="button">打开</button>
+        <button class="me-mini-btn" data-pj-open="${esc(p.projectId)}" type="button">继续聊</button>
+        <button class="me-mini-btn primary" data-clawd-open-full="${esc(p.projectId)}" type="button">打开</button>
       </div>`;
   }).join("");
 }
@@ -610,7 +610,7 @@ function openClawdSubdomainWebview(projectId) {
   const live = p.publishedVersion > 0;
   const url = live ? getClawdPublicUrl(p.projectId) : `预览环境 v${p.version}（未发布）`;
   state.labOpen = true;
-  state.labType = "model_detail";
+  state.labType = "clawd_preview";
   document.getElementById("labOverlayTitle").textContent = p.title;
   document.getElementById("labOverlayBadge").textContent = live ? "已上线" : "预览";
   const render = () => {

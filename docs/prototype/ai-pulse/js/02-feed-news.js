@@ -413,7 +413,7 @@ async function syncLiveHotNews(manualTrigger) {
       const syncLbl = document.getElementById("digestSyncTimeLabel");
       if (syncLbl) syncLbl.textContent = `${state.newsStats.syncedAt} 实时拉取`;
       const allTab = document.getElementById("newsAllCountTab");
-      if (allTab) allTab.textContent = `全部实时热点 (${ACTIVE_NEWS_FEED.length})`;
+      if (allTab) allTab.textContent = `全部 (${ACTIVE_NEWS_FEED.length})`;
 
       renderDigest();
       renderNewsFeed();
@@ -470,6 +470,7 @@ function renderNewsFeed() {
     const saved = state.bookmarks.has(n.id);
     const summary = getNewsSummary(n);
     const hasModel = n.relModelId && getModelById(n.relModelId);
+    const isGithubRepo = n.sourceName === "GitHub" && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(n.title || "");
     return `
       <article class="card news-card news-card-clean" data-open-news="${esc(n.id)}">
         <div class="ncc-meta">
@@ -481,6 +482,7 @@ function renderNewsFeed() {
         <div class="ncc-foot">
           ${n.isLive ? `<span class="ncc-signal">${esc(n.signal || "")}</span>` : `<span class="ncc-signal ncc-signal-curated">编辑精选</span>`}
           <div class="ncc-actions">
+            ${isGithubRepo ? `<button class="ncc-btn on" type="button" data-jump-oss="${esc(n.title)}">⚡ 试跑分析</button>` : ""}
             ${hasModel ? `<button class="ncc-btn" type="button" data-open-model="${esc(n.relModelId)}">${esc(n.relModelText || "查看模型参数")}</button>` : ""}
             <button class="ncc-btn ${saved ? "on" : ""}" type="button" data-toggle-save="${esc(n.id)}">${saved ? "★ 已收藏" : "☆ 收藏"}</button>
           </div>

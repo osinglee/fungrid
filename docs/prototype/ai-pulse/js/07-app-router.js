@@ -2,17 +2,21 @@
 /* 模块 07：应用路由控制器、全局交互事件绑定与统一动画主循环 */
 
 const ROUTE_NAMES = {
-  feed: "情报 · 专题日报与发版流",
+  feed: "情报 · 专题日报与模型库",
   lab: "图解 · 全动画可视化拆解 AI",
   playbook: "造项目 · 对话生成二级域名应用",
-  models: "模型库 · 实时全规格目录",
+  community: "社区 · 帖子广场与主题社群",
   me: "我的 · 应用库与订阅通知"
 };
 
 function updateSideStatus() {
   const el = document.getElementById("sideLiveRoute");
   if (state.labOpen) {
-    if (state.labType === "model_detail") {
+    if (state.labType === "oss_preview") {
+      el.textContent = "沙箱预览：" + (state.ossFullNamePreview || "GitHub 开源项目");
+    } else if (state.labType === "clawd_preview") {
+      el.textContent = "应用预览：" + ((state.clawdSession && state.clawdSession.title) || "二级域名应用");
+    } else if (state.labType === "model_detail") {
       const m = getModelById(state.detailModelId);
       el.textContent = "档案：" + (m ? m.name : "模型详情");
     } else {
@@ -20,9 +24,9 @@ function updateSideStatus() {
       el.textContent = "当前：" + (map[state.labType] || "实验室关卡");
     }
   } else {
-    const label = state.activeTab === "models"
-      ? `模型库 · ${ACTIVE_CATALOG.length}款全规格实时目录`
-      : ROUTE_NAMES[state.activeTab];
+    let label = ROUTE_NAMES[state.activeTab];
+    if (state.activeTab === "feed" && state.feedSub === "models") label = `模型库 · ${ACTIVE_CATALOG.length}款实时`;
+    else if (state.activeTab === "playbook" && state.playbookSub === "oss") label = "开源试跑 · GitHub 沙箱";
     el.textContent = "当前：" + label;
   }
 }
@@ -31,21 +35,32 @@ const WX_NAV_TITLES = {
   feed: "小方格 AI · 热点情报",
   lab: "AI 动态图解馆",
   playbook: "造项目",
-  models: "全球大模型实时比价库",
+  community: "小方格 AI · 社区交流",
   me: "我的在线应用与作品库"
 };
 
 function switchTab(tabId) {
+  // 兼容旧入口：跳 "models" 时自动定位到「情报 -> 模型库」子切页
+  if (tabId === "models") {
+    switchTab("feed");
+    if (typeof switchFeedSubView === "function") switchFeedSubView("models");
+    return;
+  }
   if (state.labOpen) closeLab();
   state.activeTab = tabId;
   document.querySelectorAll(".tab-view").forEach(v => v.classList.toggle("active", v.id === "view-" + tabId));
   document.querySelectorAll(".bottom-nav .nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
   document.querySelectorAll(".side-panel [data-jump-tab]").forEach(b => b.classList.toggle("active", b.dataset.jumpTab === tabId));
   const wxTitle = document.getElementById("wxNavTitle");
-  if (wxTitle) wxTitle.textContent = WX_NAV_TITLES[tabId] || "小方格 AI";
+  if (wxTitle) {
+    if (tabId === "feed" && state.feedSub === "models") wxTitle.textContent = "全球大模型实时比价库";
+    else if (tabId === "playbook" && state.playbookSub === "oss") wxTitle.textContent = "开源试跑 · GitHub 沙箱";
+    else wxTitle.textContent = WX_NAV_TITLES[tabId] || "小方格 AI";
+  }
+  if (tabId === "feed" && state.feedSub === "models") { renderModelCards(); renderCalculator(); drawPkRadar(); startPkSpeedRace(); renderSvgShowcase(); renderArena(); }
   if (tabId === "lab") { renderSvg2sPlayground(); renderInlineThinkRoadSvg(); if (typeof renderJargonDict === "function") renderJargonDict(); }
   if (tabId === "playbook") { state.unlockedLabs.add("playbook"); renderAllPlaybookViews(); if (typeof renderPromptMakeover === "function") renderPromptMakeover(); renderMeTab(); }
-  if (tabId === "models") { renderModelCards(); renderCalculator(); drawPkRadar(); startPkSpeedRace(); renderSvgShowcase(); renderArena(); }
+  if (tabId === "community" && typeof renderCommunityHub === "function") renderCommunityHub();
   if (tabId === "me") renderMeTab();
   updateSideStatus();
 }
@@ -53,7 +68,7 @@ function switchTab(tabId) {
 function switchModelsSubView(subId) {
   state.modelsSub = subId;
   document.querySelectorAll("#modelsSubNav .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.msub === subId));
-  document.querySelectorAll("#view-models .subview-pane").forEach(p => p.classList.toggle("active", p.id === "msub-" + subId));
+  document.querySelectorAll("#fsub-models > .subview-pane").forEach(p => p.classList.toggle("active", p.id === "msub-" + subId));
   if (subId === "calculator") renderCalculator();
   if (subId === "arena") { drawPkRadar(); startPkSpeedRace(); renderSvgShowcase(); renderArena(); }
 }
@@ -81,7 +96,7 @@ document.getElementById("digestTopicTabs").addEventListener("click", e => {
   const btn = e.target.closest("[data-dtopic]");
   if (!btn) return;
   state.digestTopic = btn.dataset.dtopic;
-  document.querySelectorAll("#digestTopicTabs .mini-tag").forEach(b => b.classList.toggle("active", b === btn));
+  document.querySelectorAll("#digestTopicTabs [data-dtopic]").forEach(b => b.classList.toggle("active", b === btn));
   renderDigest();
 });
 
@@ -522,12 +537,13 @@ document.addEventListener("click", e => {
   }
 
   const newsTrigger = e.target.closest("[data-open-news]");
-  if (newsTrigger && !e.target.closest("[data-toggle-save]")) {
+  if (newsTrigger && !e.target.closest("[data-toggle-save], [data-jump-oss], [data-open-model]")) {
     const item = ACTIVE_NEWS_FEED.find(n => n.id === newsTrigger.dataset.openNews);
     if (!item) return;
     const isSaved = state.bookmarks.has(item.id);
     const summary = typeof getNewsSummary === "function" ? getNewsSummary(item) : "";
     const hasModel = item.relModelId && getModelById(item.relModelId);
+    const isGithubRepo = item.sourceName === "GitHub" && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(item.title || "");
     openSheet(`
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
         <span style="font-size:11px;font-weight:650;color:var(--ink-3);">${esc(item.vendor)}${item.lang === "en" ? " · 英文原文" : ""}</span>
@@ -536,8 +552,9 @@ document.addEventListener("click", e => {
       <h3 style="font-size:16px;margin-top:8px;line-height:1.4;">${esc(item.title)}</h3>
       ${summary ? `<p style="font-size:13px;color:var(--ink-2);line-height:1.6;margin-top:8px;">${esc(summary)}</p>` : ""}
       ${item.impact ? `<div class="detail-block"><h4>为什么值得关注</h4><p>${esc(item.impact)}</p></div>` : ""}
-      <div style="display:grid;grid-template-columns:${hasModel ? "1fr 1fr" : "1fr"};gap:8px;margin-top:12px;">
+      <div style="display:grid;grid-template-columns:${(hasModel || isGithubRepo) ? "1fr 1fr" : "1fr"};gap:8px;margin-top:12px;">
         ${item.link ? `<button class="btn-block" style="margin-top:0;" type="button" data-wx-copy-link="${esc(item.link)}">复制原文链接</button>` : ""}
+        ${isGithubRepo ? `<button class="btn-block" style="margin-top:0;background:var(--emerald)" type="button" data-jump-oss="${esc(item.title)}">⚡ 试跑与分析仓库</button>` : ""}
         ${hasModel ? `<button class="btn-block" style="margin-top:0;background:var(--emerald)" type="button" data-open-model="${esc(item.relModelId)}">${esc(item.relModelText || "查看模型参数")}</button>` : ""}
       </div>
     `);
@@ -629,7 +646,13 @@ document.getElementById("appSearchForm").addEventListener("submit", e => {
   const q = document.getElementById("appSearchInput").value.trim();
   if (!q) { switchTab("models"); return; }
   const low = q.toLowerCase();
-  if (low.includes("mcp") || low.includes("a2a") || low.includes("协议")) { openLab("protocol"); }
+  if (low.includes("github.com/") || /^[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(q) || low.includes("开源") || low.includes("沙箱") || low.includes("试跑")) {
+    if (typeof jumpToOssSandbox === "function") jumpToOssSandbox(/github\.com\/|\//.test(q) ? q : "", false);
+  }
+  else if (low.includes("社区") || low.includes("帖子") || low.includes("社群") || low.includes("交流")) {
+    switchTab("community");
+  }
+  else if (low.includes("mcp") || low.includes("a2a") || low.includes("协议")) { openLab("protocol"); }
   else if (low.includes("二级域名") || low.includes("clawd") || low.includes("建站") || low.includes("xmind code")) { if (typeof jumpToClawdProjectLab === "function") jumpToClawdProjectLab(""); else switchTab("lab"); }
   else if (low.includes("思考") || low.includes("effort")) { switchTab("lab"); }
   else if (low.includes("动画") || low.includes("svg") || low.includes("2秒")) { switchTab("lab"); }
@@ -754,9 +777,9 @@ document.getElementById("sideResyncBtn").addEventListener("click", () => {
 
 document.addEventListener("keydown", e => {
   if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
-  const map = { "1": "feed", "2": "lab", "3": "playbook", "4": "models", "5": "me" };
+  const map = { "1": "feed", "2": "lab", "3": "playbook", "4": "community", "5": "me" };
   if (map[e.key]) switchTab(map[e.key]);
-  if (e.key === "Escape") { closeSheet(); if (state.labOpen) closeLab(); }
+  if (e.key === "Escape") { closeSheet(); if (typeof closeCommunitySubPage === "function") closeCommunitySubPage(); if (state.labOpen) closeLab(); }
 });
 
 // 自由创作表单、时长滑块与自定义项目表单监听
@@ -793,14 +816,14 @@ document.getElementById("customProjForm").addEventListener("submit", e => {
 /* ================= 初始化与统一动画主循环 ================= */
 const hadVault = loadVaultFromStorage();
 if (!hadVault || (!state.savedCreations.length && !state.savedNotes.length)) {
-  const seedDemo = synthesizeCustomSvgCreation({ scene: "rocket", customText: "", dur: 2.0, color: "#C85A1B", tier: 2 });
+  const seedDemo = synthesizeCustomSvgCreation({ scene: "rocket", customText: "", dur: 2.0, color: "#0F6A4B", tier: 2 });
   state.savedCreations = [{
     id: "seed_work_1",
     title: "火箭蓄力升空 (示例作品)",
     scene: "rocket",
     customText: "",
     dur: "2.0",
-    color: "#C85A1B",
+    color: "#0F6A4B",
     tier: 2,
     createdAt: "示例",
     svgMarkup: seedDemo.svg,
@@ -840,7 +863,7 @@ function mainLoop() {
     if (svg2sProgressFill) svg2sProgressFill.style.width = ((elapsed / (durMs / 1000)) * 100).toFixed(1) + "%";
     if (svg2sClockLabel) svg2sClockLabel.textContent = `${elapsed.toFixed(2)}s / ${Number(state.s2Dur).toFixed(2)}s`;
   }
-  if (state.labOpen && state.labType !== "model_detail") {
+  if (state.labOpen && !["model_detail", "oss_preview", "clawd_preview"].includes(state.labType)) {
     drawLabFullCanvas();
   }
   requestAnimationFrame(mainLoop);
