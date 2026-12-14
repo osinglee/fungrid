@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>小方格 AI (FunGrid) · 动态图解、对话造项目与大模型实时比价小程序原型</title>
   <link rel="stylesheet" href="./ai-pulse/css/base-layout.css?v=1213j" />
-  <link rel="stylesheet" href="./ai-pulse/css/views-components.css?v=1213j" />
+  <link rel="stylesheet" href="./ai-pulse/css/views-components.css?v=1214d" />
 </head>
 <body>
   <main class="stage">
@@ -149,14 +149,20 @@
 
           <div class="views-wrap">
 
-            <!-- ==================== TAB 1: 情报与模型库（双切：前沿情报 | 模型库） ==================== -->
+            <!-- ==================== TAB 1: 首页（三切：认识 AI | 前沿情报 | 模型库） ==================== -->
             <div class="tab-view active" id="view-feed">
               <div class="top-subtabs" id="feedSubNav" data-hotspot>
-                <button class="top-subtab active" data-fsub="news" type="button">前沿情报</button>
+                <button class="top-subtab active" data-fsub="intro" type="button">认识 AI</button>
+                <button class="top-subtab" data-fsub="news" type="button">前沿情报</button>
                 <button class="top-subtab" data-fsub="models" type="button">模型库</button>
               </div>
 
-              <div class="subview-pane active" id="fsub-news">
+              <!-- 子视图 0：全民认识 AI（一楼新手破冰大厅，零门槛看懂 AI 是什么与能干嘛） -->
+              <div class="subview-pane active" id="fsub-intro">
+                <div id="introHubMount"></div>
+              </div>
+
+              <div class="subview-pane" id="fsub-news">
               <span id="liveNewsSyncText" hidden></span>
 
               <form class="search-box" id="appSearchForm" data-hotspot style="margin-bottom:12px;">
@@ -215,6 +221,9 @@
                 </div>
                 <ul class="digest-bullets" id="digestBulletList"></ul>
               </section>
+
+              <!-- 每日 30 秒 AI 盲测挑战轻量单行入口 -->
+              <section class="card card-interactive daily-challenge-strip" id="dailyChallengeStrip" role="button" tabindex="0" data-hotspot></section>
 
               <div class="h-scroll-tags" id="newsCategoryBar" style="margin-top:10px;">
                 <button class="mini-tag active" data-ncat="all" type="button" id="newsAllCountTab">全部热点</button>
@@ -382,14 +391,17 @@
               <div class="lab-top-row" data-hotspot>
                 <div class="lab-underline-tabs" id="labTopicFilter">
                   <button class="mini-tag active" data-lcat="all" type="button">全部</button>
+                  <button class="mini-tag" data-lcat="basics" type="button">小白入门</button>
                   <button class="mini-tag" data-lcat="sandbox" type="button">动画台</button>
                   <button class="mini-tag" data-lcat="jargon" type="button">黑话</button>
+                  <button class="mini-tag" data-lcat="params" type="button">调参</button>
                   <button class="mini-tag" data-lcat="reasoning" type="button">思考</button>
                   <button class="mini-tag" data-lcat="modality" type="button">四模态</button>
                   <button class="mini-tag" data-lcat="protocol" type="button">协议</button>
+                  <button class="mini-tag" data-lcat="guide" type="button">选型图</button>
                 </div>
                 <button class="lab-prog-pill" id="labProgressBanner" type="button" title="查看图解通关清单">
-                  <i class="lab-prog-dot"></i><span class="tabular"><b id="labBannerCount">1</b>/6</span>
+                  <i class="lab-prog-dot"></i><span class="tabular"><b id="labBannerCount">1</b>/8</span>
                 </button>
               </div>
 
@@ -422,6 +434,8 @@
                       <button class="mini-tag" data-s2scene="cat" type="button">招财猫摇手</button>
                       <button class="mini-tag" data-s2scene="badge" type="button">弹性勋章</button>
                       <button class="mini-tag" data-s2scene="sun" type="button">拨云见日</button>
+                      <button class="mini-tag" data-s2scene="radar" type="button">雷达扫描</button>
+                      <button class="mini-tag" data-s2scene="wave" type="button">语音声波</button>
                     </div>
 
                     <div class="lab-knob-row">
@@ -460,10 +474,29 @@
                 </section>
               </div>
 
-              <!-- 小程序高频科普工具：AI 热词 3 秒 SVG 动画小词典 -->
+              <!-- 小白入门互动科普：0 术语学会和 AI 说话 + 3 步看懂 AI 怎么理解你的话 -->
+              <div data-lab-group="basics">
+                <div class="section-head">
+                  <h2>小白入门 · 怎么跟 AI 说话更好用</h2>
+                  <span class="badge badge-emerald">互动对比</span>
+                </div>
+                <section class="card lab-card-clean" data-hotspot>
+                  <div id="basicsCompareMount"></div>
+                </section>
+
+                <div class="section-head">
+                  <h2>3 步看懂 · AI 是怎么理解你一句话的</h2>
+                  <span style="font-size:11px;color:var(--ink-3);">零专业术语</span>
+                </div>
+                <section class="card lab-card-clean" data-hotspot>
+                  <div id="basicsHowMount"></div>
+                </section>
+              </div>
+
+              <!-- 小程序高频科普工具：AI 热词 3 秒 SVG 动画小词典 (扩展至 14 个高频词) -->
               <div data-lab-group="jargon">
                 <div class="section-head">
-                  <h2>AI 黑话 3 秒词典</h2>
+                  <h2>AI 黑话 3 秒词典 (14 词)</h2>
                   <button class="section-link" id="shareJargonCardBtn" type="button">转发科普卡 ›</button>
                 </div>
                 <section class="card lab-card-clean" data-hotspot>
@@ -471,12 +504,77 @@
                     <button class="mini-tag active" data-jterm="token" type="button">Token 词元</button>
                     <button class="mini-tag" data-jterm="agent" type="button">Agent 智能体</button>
                     <button class="mini-tag" data-jterm="rag" type="button">RAG 知识库</button>
+                    <button class="mini-tag" data-jterm="context" type="button">上下文窗口</button>
+                    <button class="mini-tag" data-jterm="temp" type="button">温度 Temp</button>
                     <button class="mini-tag" data-jterm="halluc" type="button">幻觉瞎编</button>
+                    <button class="mini-tag" data-jterm="embedding" type="button">向量坐标</button>
+                    <button class="mini-tag" data-jterm="funcall" type="button">工具调用</button>
+                    <button class="mini-tag" data-jterm="mcp" type="button">MCP 插座</button>
                     <button class="mini-tag" data-jterm="distill" type="button">模型蒸馏</button>
                     <button class="mini-tag" data-jterm="finetune" type="button">行业微调</button>
+                    <button class="mini-tag" data-jterm="quant" type="button">量化压缩</button>
+                    <button class="mini-tag" data-jterm="inject" type="button">提示词注入</button>
+                    <button class="mini-tag" data-jterm="world" type="button">世界模型</button>
                   </div>
                   <div class="svg-stage-box" id="svgJargonStageMount"></div>
                   <div class="plain-tip-pill" id="jargonPlainExplain"></div>
+                </section>
+              </div>
+
+              <!-- 新增互动调参实验室：4 组亲手拨滑块秒懂大模型底层机制 -->
+              <div data-lab-group="params">
+                <div class="section-head">
+                  <h2>互动调参 · 温度如何影响 AI 脑洞</h2>
+                  <span class="tabular" style="font-size:11.5px;color:var(--brand);font-weight:750;">T = <b id="vgTempValLabel">0.4</b></span>
+                </div>
+                <section class="card lab-card-clean" data-hotspot>
+                  <div class="vg-slider-row">
+                    <span>严谨稳妥 (0.0)</span>
+                    <input id="vgTempRange" type="range" min="0.0" max="1.2" step="0.1" value="0.4" style="flex:1;accent-color:var(--brand);" />
+                    <span>天马行空 (1.2)</span>
+                  </div>
+                  <div class="svg-stage-box" id="vgTempSvgMount"></div>
+                  <p class="vg-note" id="vgTempExplain"></p>
+                </section>
+
+                <div class="section-head">
+                  <h2>互动透视 · 注意力机制怎么听懂「它」</h2>
+                </div>
+                <section class="card lab-card-clean" data-hotspot>
+                  <div class="seg-bar" id="vgAttnSwitch" style="margin:0 0 8px;">
+                    <button class="seg-btn active" data-vg-attn="0" type="button">「因为它非常贪玩」</button>
+                    <button class="seg-btn" data-vg-attn="1" type="button">「因为它滚得太快」</button>
+                  </div>
+                  <div class="svg-stage-box" id="vgAttnSvgMount"></div>
+                  <p class="vg-note" id="vgAttnExplain"></p>
+                </section>
+
+                <div class="section-head">
+                  <h2>记忆槽图解 · 上下文与「中间遗忘盲区」</h2>
+                  <span class="tabular" id="vgCtxFillLabel" style="font-size:11.2px;color:var(--brand);font-weight:720;">已占 45%</span>
+                </div>
+                <section class="card lab-card-clean" data-hotspot>
+                  <div class="vg-slider-row">
+                    <span>刚开聊</span>
+                    <input id="vgCtxRange" type="range" min="15" max="115" step="5" value="45" style="flex:1;accent-color:var(--brand);" />
+                    <span>聊爆上限</span>
+                  </div>
+                  <div class="svg-stage-box" id="vgCtxSvgMount"></div>
+                  <p class="vg-note" id="vgCtxExplain"></p>
+                </section>
+
+                <div class="section-head">
+                  <h2>4 步图解 · RAG 外挂知识库如何防瞎编</h2>
+                </div>
+                <section class="card lab-card-clean" data-hotspot>
+                  <div class="h-scroll-tags" id="vgRagTabs" style="padding-top:0;margin-bottom:8px;">
+                    <button class="mini-tag active" data-vg-rag="0" type="button">① 切块入库</button>
+                    <button class="mini-tag" data-vg-rag="1" type="button">② 向量检索</button>
+                    <button class="mini-tag" data-vg-rag="2" type="button">③ 拼进原话</button>
+                    <button class="mini-tag" data-vg-rag="3" type="button">④ 开卷作答</button>
+                  </div>
+                  <div class="svg-stage-box" id="vgRagSvgMount"></div>
+                  <p class="vg-note" id="vgRagExplain"></p>
                 </section>
               </div>
 
@@ -593,9 +691,64 @@
               <!-- 关卡 05：演进编年史 -->
               <div data-lab-group="protocol">
                 <div class="section-head">
-                  <h2>05 · AI 范式演进史 (2017–2026)</h2>
+                  <h2>05 · AI 范式演进史 (2017 -> 2026)</h2>
                 </div>
                 <div class="era-rail" id="eraTimelineRail"></div>
+              </div>
+
+              <!-- 新增核心决策与底层真相图解：少花冤枉钱、懂训练逻辑 -->
+              <div data-lab-group="guide">
+                <div class="section-head">
+                  <h2>选型决策 · 提示词 vs RAG vs 微调怎么选</h2>
+                </div>
+                <section class="card lab-card-clean" data-hotspot>
+                  <div class="seg-bar" id="vgDecideTabs" style="margin:0 0 8px;">
+                    <button class="seg-btn" data-vg-decide="format" type="button">改语气定格式</button>
+                    <button class="seg-btn active" data-vg-decide="docs" type="button">查公司最新文档</button>
+                    <button class="seg-btn" data-vg-decide="domain" type="button">学极冷门行话</button>
+                  </div>
+                  <div class="svg-stage-box" id="vgDecideSvgMount"></div>
+                  <p class="vg-note" id="vgDecideExplain"></p>
+                </section>
+
+                <div class="section-head">
+                  <h2>定价真相 · 为什么输出比输入贵 4~5 倍</h2>
+                </div>
+                <section class="card lab-card-clean" data-hotspot>
+                  <div class="svg-stage-box">
+                    <svg viewBox="0 0 340 116" aria-label="输入并行 Prefill 与输出串行 Decode 对比图解">
+                      <rect width="340" height="116" fill="#F8FAFC"/>
+                      <text x="14" y="18" fill="#0F6A4B" font-size="9.8" font-weight="780">读输入 (Prefill)：整页并行吞进显卡，极快且便宜</text>
+                      <rect x="14" y="25" width="312" height="22" rx="6" fill="#EDF7F3" stroke="#0F6A4B" stroke-width="1.4"/>
+                      <g>
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 186,0" dur="1.5s" repeatCount="indefinite"/>
+                        <rect x="20" y="29" width="110" height="14" rx="4" fill="#0F6A4B"/>
+                        <text x="34" y="39" fill="#FFFFFF" font-size="8.6" font-weight="700">1000 词同时算完</text>
+                      </g>
+                      <text x="14" y="68" fill="#B45309" font-size="9.8" font-weight="780">写输出 (Decode)：每蹦 1 个字都要重读一遍大模型参数</text>
+                      <rect x="14" y="75" width="312" height="22" rx="6" fill="#FEF6EC" stroke="#B45309" stroke-width="1.4"/>
+                      <g>
+                        <animateTransform attributeName="transform" type="translate" values="0,0; 242,0" dur="2.8s" repeatCount="indefinite"/>
+                        <rect x="20" y="79" width="48" height="14" rx="4" fill="#B45309"/>
+                        <text x="27" y="89" fill="#FFFFFF" font-size="8.4" font-weight="700">逐字排队</text>
+                      </g>
+                      <text x="14" y="110" fill="#4B5565" font-size="8.8">省钱提示：输入给足背景无妨，控制『输出字数』与『思考档位』最省钱！</text>
+                    </svg>
+                  </div>
+                </section>
+
+                <div class="section-head">
+                  <h2>诞生漫画 · 一条大模型是怎么练成的</h2>
+                </div>
+                <section class="card lab-card-clean" data-hotspot>
+                  <div class="seg-bar" id="vgTrainTabs" style="margin:0 0 8px;">
+                    <button class="seg-btn" data-vg-train="0" type="button">1. 预训练</button>
+                    <button class="seg-btn" data-vg-train="1" type="button">2. 对话微调</button>
+                    <button class="seg-btn active" data-vg-train="2" type="button">3. 强化思考</button>
+                  </div>
+                  <div class="svg-stage-box" id="vgTrainSvgMount"></div>
+                  <p class="vg-note" id="vgTrainExplain"></p>
+                </section>
               </div>
             </div>
 
@@ -803,7 +956,7 @@
                 </div>
                 <div class="me-kpi-row">
                   <button class="me-kpi-cell" id="openKnowledgeMapCard" type="button">
-                    <strong class="tabular"><span id="meUnlockedNum">1</span> / 6</strong>
+                    <strong class="tabular"><span id="meUnlockedNum">1</span> / 8</strong>
                     <span>通关图谱 ›</span>
                   </button>
                   <div class="me-kpi-cell">
@@ -885,7 +1038,7 @@
           <nav class="bottom-nav" aria-label="移动端主导航">
             <button class="nav-btn active" data-tab="feed" type="button">
               <svg class="icon" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-              <span>情报</span>
+              <span>首页</span>
             </button>
             <button class="nav-btn" data-tab="lab" type="button">
               <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2.5"/><polygon points="10 8.5 15.5 11 10 13.5 10 8.5"/><path d="M8 21h8"/></svg>
@@ -939,11 +1092,14 @@
   <script src="./ai-pulse/js/03-models-catalog.js?v=1213d"></script>
   <script src="./ai-pulse/js/04-models-arena.js?v=1213d"></script>
   <script src="./ai-pulse/js/05-lab-science.js?v=1213d"></script>
-  <script src="./ai-pulse/js/06-creator-playbook.js?v=1213g"></script>
-  <script src="./ai-pulse/js/07-app-router.js?v=1213j"></script>
-  <script src="./ai-pulse/js/08-wechat-miniapp.js?v=1213g"></script>
-  <script src="./ai-pulse/js/09-clawd-project-lab.js?v=1213g"></script>
-  <script src="./ai-pulse/js/10-github-sandbox.js?v=1213g"></script>
-  <script src="./ai-pulse/js/11-community-hub.js?v=1213j"></script>
+  <script src="./ai-pulse/js/06-creator-playbook.js?v=1214a"></script>
+  <script src="./ai-pulse/js/07-app-router.js?v=1214a"></script>
+  <script src="./ai-pulse/js/08-wechat-miniapp.js?v=1214a"></script>
+  <script src="./ai-pulse/js/09-clawd-project-lab.js?v=1214b"></script>
+  <script src="./ai-pulse/js/10-github-sandbox.js?v=1214b"></script>
+  <script src="./ai-pulse/js/11-community-hub.js?v=1214b"></script>
+  <script src="./ai-pulse/js/12-visual-guides.js?v=1214b"></script>
+  <script src="./ai-pulse/js/13-growth-features.js?v=1214b"></script>
+  <script src="./ai-pulse/js/14-ai-for-everyone.js?v=1214d"></script>
 </body>
 </html>

@@ -119,8 +119,13 @@ function switchFeedSubView(subId) {
   document.querySelectorAll("#view-feed > .subview-pane").forEach(p => p.classList.toggle("active", p.id === "fsub-" + subId));
   const wxTitle = document.getElementById("wxNavTitle");
   if (wxTitle && state.activeTab === "feed") {
-    wxTitle.textContent = subId === "models" ? "全球大模型实时比价库" : "小方格 AI · 热点情报";
+    wxTitle.textContent = subId === "intro"
+      ? "小方格 AI · 3分钟认识 AI"
+      : subId === "models"
+        ? "全球大模型实时比价库"
+        : "小方格 AI · 热点情报";
   }
+  if (subId === "intro" && typeof renderIntroView === "function") renderIntroView();
   if (subId === "models") {
     if (typeof renderModelCards === "function") renderModelCards();
     if (typeof renderCalculator === "function") renderCalculator();
@@ -132,7 +137,7 @@ function switchFeedSubView(subId) {
   if (typeof updateSideStatus === "function") updateSideStatus();
 }
 
-function renderAttachCardHtml(att) {
+function renderAttachCardHtml(att, authorName) {
   if (!att || !att.refId) return "";
   if (att.type === "repo") {
     return `
@@ -155,11 +160,14 @@ function renderAttachCardHtml(att) {
           <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg>
         </span>
         <div style="min-width:0;flex:1;">
-          <span class="cm-attach-tag">在线应用</span>
+          <span class="cm-attach-tag">在线应用 · 支持魔改</span>
           <strong>${esc(att.title || "在线应用")}</strong>
           <span>${esc(att.sub || "点击预览体验")}</span>
         </div>
-        <button type="button" class="cm-attach-cta" data-clawd-open-full="${esc(att.refId)}">试玩</button>
+        <div class="cm-attach-btns">
+          <button type="button" class="cm-attach-cta ghost" data-clawd-open-full="${esc(att.refId)}">试玩</button>
+          <button type="button" class="cm-attach-cta" data-remix-project="${esc(att.refId)}" data-remix-title="${esc(att.title || "")}" data-remix-author="${esc(authorName || "社区作者")}">魔改同款</button>
+        </div>
       </div>`;
   }
   return "";
@@ -213,7 +221,7 @@ function renderCommunityHub() {
             </div>
             <h3 class="cm-post-title">${esc(p.title)}</h3>
             <p class="cm-post-body">${esc(p.body)}</p>
-            ${renderAttachCardHtml(p.attach)}
+            ${renderAttachCardHtml(p.attach, p.author)}
             <div class="cm-post-foot">
               <button type="button" class="cm-act-btn ${p.liked ? "on" : ""}" data-like-post="${esc(p.id)}">
                 <svg class="icon icon-xs" viewBox="0 0 24 24" style="${p.liked ? "fill:currentColor;" : ""}"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
@@ -291,7 +299,7 @@ function openPostDetailSheet(postId) {
 
         <h2 style="font-size:17px;font-weight:750;line-height:1.42;color:var(--ink-1);">${esc(cur.title)}</h2>
         <p style="font-size:13.4px;color:var(--ink-2);line-height:1.68;margin:10px 0 12px;white-space:pre-wrap;">${esc(cur.body)}</p>
-        ${renderAttachCardHtml(cur.attach)}
+        ${renderAttachCardHtml(cur.attach, cur.author)}
 
         <div style="font-size:12px;font-weight:700;color:var(--ink-3);margin:18px 0 10px;padding-top:14px;border-top:1px solid var(--line);">全部评论 (${(cur.comments || []).length})</div>
         <div class="cm-comment-list" style="max-height:none;">
@@ -614,7 +622,7 @@ document.addEventListener("click", e => {
     e.stopPropagation();
     const p = state.communityPosts.find(x => x.id === shareBtn.dataset.sharePost);
     if (p) {
-      const txt = `【小方格 AI 社区】${p.title} —— 来一起实测交流！`;
+      const txt = `【小方格 AI 社区】${p.title} · 来一起实测交流！`;
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
       showToast("已复制帖子分享文案，可发微信好友");
     }

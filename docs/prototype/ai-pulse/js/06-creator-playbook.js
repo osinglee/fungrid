@@ -168,16 +168,18 @@ function renderMeTab() {
 
 function openKnowledgeMapSheet() {
   const items = [
-    { key: "svg2s", title: "体验 01 · 亲手让 AI 生成 2.0 秒 SVG 动画", sub: "切换指令与思考档位，肉眼看见动画质感跃迁", act: "svg2s_tab" },
-    { key: "thinking", title: "体验 02 · 思考等级五档探路与避障动画", sub: "看懂 AI 脑内掉头避坑过程与输出路线差别", act: "thinking" },
-    { key: "modality", title: "体验 03 · 文本 / 图像 / 视频 / 原生语音四模态", sub: "拖滑块看清图像去噪、3D 视频守恒与实时声波", act: "modality" },
-    { key: "protocol", title: "体验 04 · 协议演进与 MCP / A2A 分工动画", sub: "看数据包流向秒懂查工具与找同伴智能体的区别", act: "protocol" },
-    { key: "moe", title: "体验 05 · MoE 稀疏专家路由与省钱缓存动画", sub: "看懂大模型为什么又聪明又能卖白菜价", act: "moe" },
-    { key: "playbook", title: "体验 06 · 动画学用 AI 做完整项目与管项目", sub: "5步分块盖楼、切积木拆单与防失忆交接本动画", act: "playbook_tab" }
+    { key: "svg2s", title: "图解 01 · 亲手生成 2.0 秒 SVG 动画", sub: "切换指令与思考档位，肉眼看见动画质感跃迁", act: "svg2s_tab" },
+    { key: "params", title: "图解 02 · 互动调参 (温度 / 注意力 / 上下文 / RAG)", sub: "拖动滑块秒懂概率采样、U形遗忘曲线与开卷检索", act: "svg2s_tab" },
+    { key: "thinking", title: "图解 03 · 思考等级五档探路与避障动画", sub: "看懂 AI 脑内掉头避坑过程与输出路线差别", act: "thinking" },
+    { key: "modality", title: "图解 04 · 文本 / 图像 / 视频 / 原生语音四模态", sub: "拖滑块看清图像去噪、3D 视频守恒与实时声波", act: "modality" },
+    { key: "protocol", title: "图解 05 · 协议演进与 MCP / A2A 分工动画", sub: "看数据包流向秒懂查工具与找同伴智能体的区别", act: "protocol" },
+    { key: "moe", title: "图解 06 · MoE 稀疏专家路由与省钱缓存动画", sub: "看懂大模型为什么又聪明又能卖白菜价", act: "moe" },
+    { key: "guide", title: "图解 07 · RAG vs 微调决策与模型训练三阶段", sub: "看清输出为什么贵 5 倍，避开盲目微调大坑", act: "svg2s_tab" },
+    { key: "playbook", title: "图解 08 · 对话造项目与管项目实战闭环", sub: "从 5 步拆解到 code.clawdrouter.com 生成二级域名", act: "playbook_tab" }
   ];
   openSheet(`
-    <span class="badge badge-emerald">AI 动手体验通关进度 (${state.unlockedLabs.size}/6)</span>
-    <h3 style="font-size:15.5px;margin-top:8px;margin-bottom:9px;">用 6 组互动动画彻底玩转 AI</h3>
+    <span class="badge badge-emerald">AI 互动图解通关进度 (${state.unlockedLabs.size}/8)</span>
+    <h3 style="font-size:15.5px;margin-top:8px;margin-bottom:9px;">用 8 组互动动态图解彻底玩转 AI</h3>
     <div style="display:flex;flex-direction:column;gap:7px;">
       ${items.map(it => {
         const done = state.unlockedLabs.has(it.key);

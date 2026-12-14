@@ -2,8 +2,8 @@
 /* 模块 07：应用路由控制器、全局交互事件绑定与统一动画主循环 */
 
 const ROUTE_NAMES = {
-  feed: "情报 · 专题日报与模型库",
-  lab: "图解 · 全动画可视化拆解 AI",
+  feed: "首页 · 认识 AI / 情报 / 模型库",
+  lab: "图解 · 小白入门与全动画拆解 AI",
   playbook: "造项目 · 对话生成二级域名应用",
   community: "社区 · 帖子广场与主题社群",
   me: "我的 · 应用库与订阅通知"
@@ -25,7 +25,9 @@ function updateSideStatus() {
     }
   } else {
     let label = ROUTE_NAMES[state.activeTab];
-    if (state.activeTab === "feed" && state.feedSub === "models") label = `模型库 · ${ACTIVE_CATALOG.length}款实时`;
+    if (state.activeTab === "feed" && state.feedSub === "intro") label = "认识 AI · 零门槛科普与职业场景";
+    else if (state.activeTab === "feed" && state.feedSub === "news") label = "前沿情报 · 专题日报与发版流";
+    else if (state.activeTab === "feed" && state.feedSub === "models") label = `模型库 · ${ACTIVE_CATALOG.length}款实时`;
     else if (state.activeTab === "playbook" && state.playbookSub === "oss") label = "开源试跑 · GitHub 沙箱";
     el.textContent = "当前：" + label;
   }
@@ -53,12 +55,14 @@ function switchTab(tabId) {
   document.querySelectorAll(".side-panel [data-jump-tab]").forEach(b => b.classList.toggle("active", b.dataset.jumpTab === tabId));
   const wxTitle = document.getElementById("wxNavTitle");
   if (wxTitle) {
-    if (tabId === "feed" && state.feedSub === "models") wxTitle.textContent = "全球大模型实时比价库";
+    if (tabId === "feed" && state.feedSub === "intro") wxTitle.textContent = "小方格 AI · 3分钟认识 AI";
+    else if (tabId === "feed" && state.feedSub === "models") wxTitle.textContent = "全球大模型实时比价库";
     else if (tabId === "playbook" && state.playbookSub === "oss") wxTitle.textContent = "开源试跑 · GitHub 沙箱";
     else wxTitle.textContent = WX_NAV_TITLES[tabId] || "小方格 AI";
   }
+  if (tabId === "feed" && state.feedSub === "intro" && typeof renderIntroView === "function") renderIntroView();
   if (tabId === "feed" && state.feedSub === "models") { renderModelCards(); renderCalculator(); drawPkRadar(); startPkSpeedRace(); renderSvgShowcase(); renderArena(); }
-  if (tabId === "lab") { renderSvg2sPlayground(); renderInlineThinkRoadSvg(); if (typeof renderJargonDict === "function") renderJargonDict(); }
+  if (tabId === "lab") { renderSvg2sPlayground(); renderInlineThinkRoadSvg(); if (typeof renderJargonDict === "function") renderJargonDict(); if (typeof renderLabBasicsWidgets === "function") renderLabBasicsWidgets(); }
   if (tabId === "playbook") { state.unlockedLabs.add("playbook"); renderAllPlaybookViews(); if (typeof renderPromptMakeover === "function") renderPromptMakeover(); renderMeTab(); }
   if (tabId === "community" && typeof renderCommunityHub === "function") renderCommunityHub();
   if (tabId === "me") renderMeTab();

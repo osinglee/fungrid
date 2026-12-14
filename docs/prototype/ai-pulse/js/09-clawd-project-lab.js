@@ -46,7 +46,14 @@ const CLAWD_STARTER_PRESETS = {
   }
 };
 
-const STARTER_IDEAS = ["部门下午茶点单小工具", "露营装备打包清单", "客户预约与订单看板", "给孩子玩的 2048 小游戏"];
+const STARTER_IDEAS = [
+  "班级期末评语批量生成器",
+  "会议纪要与待办整理助手",
+  "冰箱剩菜配菜小工具",
+  "部门下午茶点单小工具",
+  "露营装备打包清单",
+  "客户预约与订单看板"
+];
 
 function detectClawdPresetFromText(txt) {
   const t = String(txt || "").toLowerCase();
@@ -464,7 +471,7 @@ function renderProjectList() {
             <span class="pj-time">${fmtListTime(p.updatedAt)}</span>
           </span>
           <span class="pj-row-bottom">
-            <span class="pj-last">${last.role === "user" ? "我：" : ""}${esc(lastText)}</span>
+            <span class="pj-last">${p.remixedFrom ? `[${esc(p.remixedFrom)}] ` : ""}${last.role === "user" ? "我：" : ""}${esc(lastText)}</span>
             ${status}
           </span>
         </span>

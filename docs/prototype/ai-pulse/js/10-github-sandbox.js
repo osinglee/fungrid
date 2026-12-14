@@ -620,6 +620,7 @@ function renderOssSandbox() {
         : "○ 环境未启动";
 
   const analysisHtml = `
+    ${typeof buildOssHealthReportHtml === "function" ? buildOssHealthReportHtml(repo) : ""}
     <div class="oss-summary-box">
       <p class="oss-lead-text">${esc(repo.analysis.oneLiner)}</p>
       <div class="oss-fact-pills">
@@ -681,7 +682,15 @@ function renderOssSandbox() {
     </div>
 
     ${rs.status === "running" || rs.status === "blocked"
-      ? buildOssLiveEffectHtml(repo, rs, false)
+      ? `${buildOssLiveEffectHtml(repo, rs, false)}
+         ${rs.status === "running" && repo.runnable !== "heavy" ? `
+           <div class="oss-host-banner">
+             <div>
+               <strong>喜欢这个工具？托管成你的永久二级域名</strong>
+               <span>通过 code.clawdrouter.com 分配长期专属网址，手机随时直开</span>
+             </div>
+             <button type="button" class="oss-head-cta" data-oss-deploy-subdomain="${esc(repo.fullName)}">一键托管</button>
+           </div>` : ""}`
       : rs.status === "booting"
         ? `<div class="oss-booting-box">正在从 GitHub 拉取仓库并装配隔离容器，请稍候...</div>`
         : `<div class="oss-idle-box">
