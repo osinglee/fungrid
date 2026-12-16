@@ -21,46 +21,16 @@ const INTRO_ROLES = [
         saved: "省 40 分钟",
         prompt: "围绕初二物理「浮力」，出 3 道随堂小测：1 道生活基础题、1 道易错辨析、1 道潜艇拔高题，并给简明讲评要点。",
         output: "1. 基础：鸡蛋在清水中下沉，加盐搅拌后上浮，浮力变大还是变小？\n2. 辨析：物体浸入水中越深，浮力越大，对吗？（易错点：只看排开液体体积）\n3. 拔高：潜艇靠改变自身重力还是浮力实现下潜？用 2 句话说明。",
-        toolIdea: "随堂分层出题助手",
+        toolIdea: "随堂分层出题小工具",
         recommend: "DeepSeek"
       },
       {
-        short: "课文故事",
+        short: "课堂导入",
         saved: "省 30 分钟",
         prompt: "明天给四年级讲《草船借箭》，帮我设计一个 2 分钟课堂开场：用现代孩子听得懂的比喻，提 2 个趣味讨论题。",
-        output: "开场比喻：「如果老板让你 3 天造 10 万支箭，完不成扣光零花钱，你是连夜加班，还是想办法找对手借？」\n讨论 1：诸葛亮为什么非挑大雾天，还故意敲鼓呐喊？\n讨论 2：如果你是曹操，听见鼓声不敢出兵，在怕什么？",
+        output: "开场比喻：「如果班长让你 3 天凑齐 10 万支铅笔，凑不齐扣光小红花，你是连夜削铅笔，还是想办法找隔壁班借？」\n讨论 1：诸葛亮为什么非挑大雾天，还故意敲鼓呐喊？\n讨论 2：如果你是曹操，听见鼓声不敢出兵，在怕什么？",
         toolIdea: "语文备课互动脚本工具",
         recommend: "Kimi / 豆包"
-      }
-    ]
-  },
-  {
-    id: "civil",
-    name: "公务员",
-    cases: [
-      {
-        short: "会议纪要",
-        saved: "省 1 小时",
-        prompt: "把下面口语记录整理成正式会议纪要，按「议定事项」「责任科室与时限」输出，简洁平实：老王说电梯审批慢，规划科下周三出简化流程图；小李提物业费欠缴，街道办周五前拉社区协调...",
-        output: "一、议定事项与分工\n1. 简化加装电梯流程：规划科牵头，下周三前提交精简版办事流程图。\n2. 协调小区保洁经费：街道办牵头，本周五前召集社区及物业召开协调会。\n二、会前准备\n社区提前摸排汇总物业费历史欠缴台账。",
-        toolIdea: "会议纪要与督办台账助手",
-        recommend: "腾讯元宝 / WPS AI（注意脱敏）"
-      },
-      {
-        short: "表格公式",
-        saved: "省 30 分钟",
-        prompt: "Excel 里 A 列姓名、B 列乡镇、C 列补贴金额。帮我写条公式：统计「青山镇」且补贴大于 500 元的总人数，告诉我怎么粘。",
-        output: "复制到空白格回车即可：\n=COUNTIFS(B:B, \"青山镇\", C:C, \">500\")\n\n小贴士：若表里写的是「青山镇人民政府」，改成 \"*青山镇*\" 就能模糊匹配。",
-        toolIdea: "办公表格公式生成器",
-        recommend: "DeepSeek / 豆包"
-      },
-      {
-        short: "通知润色",
-        saved: "省 25 分钟",
-        prompt: "把停水通知改得更清楚友好，标出时间、楼栋和储水提醒，100 字内：兹定于周四九时至十七时对阳光花园一期实施计划性停水...",
-        output: "【停水提醒｜请提前储水】\n阳光花园一期居民：因市政水管检修，明天（周四）09:00 至 17:00 暂停供水，覆盖一期全部楼栋。请今晚提前备水，出门前关紧水龙头，提前恢复将第一时间群内通知。",
-        toolIdea: "社区便民通知生成器",
-        recommend: "豆包 / 腾讯元宝"
       }
     ]
   },
@@ -69,58 +39,28 @@ const INTRO_ROLES = [
     name: "家长",
     cases: [
       {
-        short: "体检解读",
-        saved: "少焦虑半天",
-        prompt: "爸爸 58 岁体检单写：总胆固醇 5.85（上限 5.2）、轻度脂肪肝。大白话解释严不严重？平时做饭怎么调？需要马上吃药吗？",
-        output: "1. 通俗说：属于轻度血脂偏高+轻度脂肪肝，中年人很常见，是提醒血管开始有点“油腻”了。\n2. 餐桌调整：少吃内脏、肥肉、油炸和酥皮点心；主食加三分之一燕麦玉米；每天快走 30 分钟。\n3. 就医建议：是否吃药要结合血压血糖，带完整报告挂一次全科或心内科请医生定夺。",
-        toolIdea: "家庭体检通俗解读助手",
-        recommend: "腾讯元宝 / 豆包（支持拍照）"
-      },
-      {
         short: "辅导作业",
         saved: "少吼娃一次",
         prompt: "三年级鸡兔同笼：10 个头、28 条腿，几只鸡几只兔？不用方程，教我怎么用讲故事的方法引导娃自己想出来。",
         output: "第一步：让娃当队长吹口哨，喊「全体抬起 2 条腿！」\n第二步：10 只动物一共抬起 20 条腿，地上还剩 28 - 20 = 8 条腿。\n第三步：鸡已经没腿落地了，剩下的 8 条腿全是兔子的！每只兔踩着 2 条腿，所以兔子 8 ÷ 2 = 4 只，鸡 6 只。",
-        toolIdea: "家长辅导作业启发助手",
+        toolIdea: "家长辅导作业启发卡",
         recommend: "豆包 / DeepSeek"
+      },
+      {
+        short: "体检解读",
+        saved: "少焦虑半天",
+        prompt: "爸爸 58 岁体检单写：总胆固醇 5.85（上限 5.2）、轻度脂肪肝。大白话解释严不严重？平时做饭怎么调？需要马上吃药吗？",
+        output: "1. 通俗说：属于轻度血脂偏高加轻度脂肪肝，中年人很常见，是提醒血管开始有点油腻了。\n2. 餐桌调整：少吃内脏、肥肉、油炸和酥皮点心；主食加三分之一燕麦玉米；每天快走 30 分钟。\n3. 就医建议：是否吃药要结合血压血糖，带完整报告挂一次全科或心内科请医生定夺。",
+        toolIdea: "家庭体检单通俗解读器",
+        recommend: "腾讯元宝 / 豆包"
       },
       {
         short: "带娃出游",
         saved: "省 3 小时",
         prompt: "周末带 65 岁父母和 6 岁娃去苏州玩 2 天，不想赶路，每天最多 2 个轻松景点，中午方便午休，排份不累的行程。",
-        output: "Day 1：上午耦园（人少清静、坐摇橹船不费腿）→ 中午平江路吃苏帮菜回酒店午休 → 傍晚金鸡湖散步吹风。\nDay 2：上午苏州博物馆西馆（室内空调+儿童探索馆）→ 下午山塘街喝茶听评弹返程。",
-        toolIdea: "家庭慢节奏行程规划器",
+        output: "Day 1：上午耦园（人少清静、坐摇橹船不费腿）→ 中午平江路吃苏帮菜回酒店午休 → 傍晚金鸡湖散步吹风。\nDay 2：上午苏州博物馆西馆（室内空调加儿童探索馆）→ 下午山塘街喝茶听评弹返程。",
+        toolIdea: "家庭慢节奏出游规划表",
         recommend: "Kimi / 豆包"
-      }
-    ]
-  },
-  {
-    id: "shop",
-    name: "开店",
-    cases: [
-      {
-        short: "清仓文案",
-        saved: "省 20 分钟",
-        prompt: "小区门口水果店，今天下雨客人少，还剩 30 盒刚到的丹东草莓怕放坏。写条发业主群的真实文案，像邻居聊天别像广告。",
-        output: "雨天不想出门的邻居看过来！今早刚到的丹东红颜草莓，雨太大店里还剩 20 多盒，留到明天就不脆甜了。今晚原价 38 直接 26 一盒亏本清，顺路下楼拿或私信我，两盒以上我打伞送到单元楼下！",
-        toolIdea: "小店朋友圈文案生成器",
-        recommend: "豆包 / 腾讯元宝"
-      },
-      {
-        short: "活动算账",
-        saved: "避免亏本",
-        prompt: "社区奶茶店，鲜奶茶成本 5.2 元卖 14 元。想搞「第二杯半价」，算算两杯毛利率剩多少？有更划算的组合吗？",
-        output: "账本核算：两杯实收 21 元、成本 10.4 元，毛利 10.6 元，毛利率降到 50.5%（原单杯 62.8%）。\n更稳玩法：改成「招牌奶茶 + 成本 2.5 元的柠檬水/小食 = 18.8 元套餐」，客单价更高，毛利率守在 59% 以上。",
-        toolIdea: "小店促销毛利试算器",
-        recommend: "DeepSeek"
-      },
-      {
-        short: "回复差评",
-        saved: "稳住客源",
-        prompt: "高峰期骑手爆单，顾客一星差评说「面坨了太慢了」。帮我写段体面回复，既诚恳又能让后面点单的人觉得我们靠谱。",
-        output: "非常抱歉让您久等了，面条坨了确实影响口感，是我们没协调好高峰出餐和配送节奏。已在后台给您补发无门槛立减券，下次下单备注「汤面分装」，免费为您分开打包保证筋道，感谢监督！",
-        toolIdea: "外卖差评高情商回复助手",
-        recommend: "豆包 / Kimi"
       }
     ]
   },
@@ -137,20 +77,50 @@ const INTRO_ROLES = [
         recommend: "豆包 / WPS AI"
       },
       {
+        short: "表格公式",
+        saved: "省 25 分钟",
+        prompt: "Excel 里 A 列姓名、B 列部门、C 列报销金额。帮我写条公式：统计「市场部」且报销大于 500 元的总笔数，告诉我怎么粘。",
+        output: "复制到空白格回车即可：\n=COUNTIFS(B:B, \"市场部\", C:C, \">500\")\n\n小贴士：若表里写的是「华东市场部」，改成 \"*市场部*\" 就能自动包含匹配。",
+        toolIdea: "办公表格公式速查器",
+        recommend: "DeepSeek / 豆包"
+      },
+      {
         short: "礼貌催进度",
         saved: "少尴尬内耗",
         prompt: "合作方拖了 2 周还没确认设计稿，再拖就要延期。帮我写段微信消息，礼貌客气但明确明天中午前必须确认。",
         output: "王总您好，打扰啦！咱们上线排期比较紧，为不耽误原定推广节点，设计稿需要在明天（周三）中午 12 点前定稿制作。目前版本有需要微调的地方吗？没问题回个「确认」我就直接往下推进啦，辛苦您！",
-        toolIdea: "职场高情商沟通话术库",
+        toolIdea: "职场高情商沟通话术卡",
         recommend: "豆包 / 腾讯元宝"
+      }
+    ]
+  },
+  {
+    id: "student",
+    name: "学生",
+    cases: [
+      {
+        short: "错题讲透",
+        saved: "省 40 分钟",
+        prompt: "我是高一学生，二次函数在闭区间上的含参最值题总分不清对称轴讨论。别直接给答案，分 3 步教我怎么画草图判断，再出 1 道同类型小测题。",
+        output: "1. 先钉死区间：在纸上画出 x∈[1, 3] 两根竖线。\n2. 移动对称轴 x=a：只需看它在区间左边（a<1）、中间（1≤a≤3）、右边（a>3）三种位置，开口向上时离轴越远值越大。\n3. 同类小测：求 f(x)=x²-2ax+1 在 [0, 2] 上的最小值，试试看先分哪三段？",
+        toolIdea: "错题举一反三练习卡",
+        recommend: "DeepSeek / 豆包"
       },
       {
-        short: "合同查坑",
-        saved: "省 1 小时",
-        prompt: "（拖入租房/合作合同后发这句）用普通人听得懂的话，帮我划出合同里对我最不利的 3 条：重点看违约金、押金退还和维修责任。",
-        output: "已标出 3 处需协商条款：\n1. 提前退租扣 2 个月押金且不退余款，建议改为提前 30 天通知减免违约金。\n2. 家电自然老化维修写成了租客承担，应明确非人为损坏归房东。\n3. 未写押金退还时限，建议补充「退房后 3 个工作日内原路退还」。",
-        toolIdea: "合同避坑自查清单工具",
-        recommend: "Kimi（擅长读长 PDF）"
+        short: "报告提纲",
+        saved: "省 2 小时",
+        prompt: "下周交《乡土中国》1500 字读书报告，我读完了前四章但不知怎么下笔。帮我列一份有具体论点、能结合大学宿舍生活举例的 3 段式提纲，不要套话。",
+        output: "一、核心切入：用「差序格局」看现代大学生的社交圈层（300字）\n二、身边案例：对比同乡会互助与宿舍公用卫生排班，拆解熟人伦理与团体契约的碰撞（800字）\n三、个人思考：为什么回老家过年和在校园社团像两套相处规则（400字）",
+        toolIdea: "读书报告与论文提纲助手",
+        recommend: "Kimi / DeepSeek"
+      },
+      {
+        short: "口语陪练",
+        saved: "省报班费",
+        prompt: "明天英语四级口语考试，话题是「校园外卖利弊」。用自然好记的句子帮我写一段 40 秒发言，标出 3 个加分短语，再模拟考官追问我 1 句。",
+        output: "发言要点：Campus delivery saves precious time between classes (亮点1: tight schedule), though plastic waste remains an issue (亮点2: eco-friendly alternatives). Overall, setting pickup lockers balances convenience and campus safety (亮点3: strike a balance).\n考官追问：How often do you order takeout at school, and why?",
+        toolIdea: "英语口语随身模拟考官",
+        recommend: "豆包（支持实时语音对练）"
       }
     ]
   }
@@ -179,7 +149,7 @@ const INTRO_MYTHS = [
     id: "trust_boundary",
     tab: "靠谱吗",
     oldTitle: "这些事务必自己核对",
-    oldDesc: "法律条文具体编号、医疗确诊与用药剂量、财务盖章数字——AI 遇到盲区偶尔会顺口编造。",
+    oldDesc: "法律条文具体编号、医疗确诊与用药剂量、财务盖章数字：AI 遇到知识盲区偶尔会顺口编造。",
     newTitle: "这些事放心交给它提速",
     newDesc: "写初稿、整理会议纪要、改语气、出练习题、长文档划重点、翻译大白话，省下 80% 苦力。",
     takeaway: "把它当成极快的草稿助手，省下重复劳动，最终把关拍板永远归你。"
@@ -253,11 +223,23 @@ const BASICS_HOW_STEPS = [
 ];
 
 let introMythIdx = 0;
-let introRoleId = "teacher";
+let introRoleId = (function () {
+  try { return localStorage.getItem("fungrid_user_role") || "teacher"; } catch (_) { return "teacher"; }
+})();
 let introCaseIdx = 0;
 let basicsCompareIdx = 0;
 let basicsCompareMode = "good";
 let basicsStepIdx = 0;
+
+window.setIntroRole = function (roleId) {
+  if (INTRO_ROLES.some(r => r.id === roleId)) {
+    introRoleId = roleId;
+    introCaseIdx = 0;
+    try { localStorage.setItem("fungrid_user_role", roleId); } catch (_) {}
+    renderIntroView();
+  }
+};
+window.getIntroRole = function () { return introRoleId; };
 
 function renderIntroView() {
   const mount = document.getElementById("introHubMount");
@@ -271,11 +253,11 @@ function renderIntroView() {
     <!-- 无框极简编辑抬头：直接落在云灰纸面上，把第一屏黄金视野留给真实场景 -->
     <header class="in-masthead">
       <div class="in-masthead-top">
-        <span class="in-eyebrow">全民 AI 指南</span>
-        <button type="button" class="in-text-link" data-jump-feed-sub="news">看前沿情报 ›</button>
+        <span class="in-eyebrow">老师 · 家长 · 上班族 · 学生</span>
+        <button type="button" class="in-text-link" data-open-onboard="1">切换身份引导 ›</button>
       </div>
-      <h2 class="in-headline">3 分钟，看懂 AI 能为你做什么</h2>
-      <p class="in-lead">选一个日常身份，看一句大白话怎么让 AI 10 秒交作业</p>
+      <h2 class="in-headline">3 分钟，看懂 AI 能帮你省下什么活</h2>
+      <p class="in-lead">选日常身份，照着发句大白话，还能一键做成小工具</p>
     </header>
 
     <!-- 板块 1（首屏主角）：选你的身份，真实对话演示（单层纯白卡片，零套娃） -->
@@ -311,11 +293,12 @@ function renderIntroView() {
             <em class="in-rec-tag">免费可用 · ${esc(activeCase.recommend)}</em>
           </div>
           <p class="in-dialog-body pre">${esc(activeCase.output)}</p>
+          <div class="ai-gen-watermark">示例内容由 AI 生成，关键数据与专业决策请自行核对</div>
         </div>
       </div>
 
       <div class="in-card-footer">
-        <button type="button" class="in-btn-primary" id="introCopyPromptBtn">复制这句去问 AI</button>
+        <button type="button" class="in-btn-primary" id="introCopyPromptBtn">复制这句照着问</button>
         <button type="button" class="in-btn-secondary" id="introBuildToolBtn" data-tool-idea="${esc(activeCase.toolIdea)}">做成小工具 ›</button>
       </div>
     </section>
@@ -369,10 +352,16 @@ function renderIntroView() {
       `).join("")}
     </section>
 
-    <!-- 底部极简进阶引导行 -->
+    <!-- 底部主线闭环引导 + 进阶折叠轻入口 -->
     <div class="in-next-row">
-      <button type="button" class="in-next-btn" data-jump-basics-lab="1">学怎么提问更好用 ›</button>
-      <button type="button" class="in-next-btn" data-jump-feed-sub="models">浏览 468 款模型库 ›</button>
+      <button type="button" class="in-next-btn" data-jump-basics-lab="1">第 2 步：学怎么提问 ›</button>
+      <button type="button" class="in-next-btn primary-soft" data-jump-clawd-lab="1">第 3 步：做个小工具 ›</button>
+    </div>
+    <div class="in-adv-foot">
+      <span>进阶探索：</span>
+      <button type="button" data-jump-feed-sub="news">今日 AI 看点</button>
+      <i>·</i>
+      <button type="button" data-jump-feed-sub="models">大模型选型库</button>
     </div>
   `;
 }
@@ -467,7 +456,7 @@ document.addEventListener("click", e => {
     switchTab("lab");
     const filterBtn = document.querySelector('#labTopicFilter [data-lcat="basics"]');
     if (filterBtn) filterBtn.click();
-    const scroller = document.getElementById("phoneScroll");
+    const scroller = document.getElementById("view-lab");
     if (scroller) scroller.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }

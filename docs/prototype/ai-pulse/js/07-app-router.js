@@ -34,11 +34,11 @@ function updateSideStatus() {
 }
 
 const WX_NAV_TITLES = {
-  feed: "小方格 AI · 热点情报",
-  lab: "AI 动态图解馆",
-  playbook: "造项目",
-  community: "小方格 AI · 社区交流",
-  me: "我的在线应用与作品库"
+  feed: "小方格 AI · 3分钟认识 AI",
+  lab: "怎么跟 AI 说话 · 动态图解",
+  playbook: "一句话做个小工具",
+  community: "小方格 AI · 交流社区",
+  me: "我的小工具与额度"
 };
 
 function switchTab(tabId) {
@@ -673,15 +673,6 @@ document.getElementById("appSearchForm").addEventListener("submit", e => {
   }
 });
 
-const voiceSwitchEl = document.getElementById("voiceSwitch");
-if (voiceSwitchEl) voiceSwitchEl.addEventListener("click", e => {
-  const btn = e.target.closest("[data-voice]");
-  if (!btn) return;
-  state.voiceMode = btn.dataset.voice;
-  document.querySelectorAll("#voiceSwitch .mps-btn").forEach(b => b.classList.toggle("active", b === btn));
-  renderNewsFeed();
-});
-
 document.getElementById("newsCategoryBar").addEventListener("click", e => {
   const btn = e.target.closest("[data-ncat]");
   if (!btn) return;
@@ -695,8 +686,20 @@ document.getElementById("labTopicFilter").addEventListener("click", e => {
   if (!btn) return;
   const cat = btn.dataset.lcat;
   document.querySelectorAll("#labTopicFilter .mini-tag").forEach(b => b.classList.toggle("active", b === btn));
-  document.querySelectorAll("#view-lab [data-lab-group]").forEach(sec => {
-    sec.style.display = (cat === "all" || sec.dataset.labGroup === cat) ? "block" : "none";
+  const advDrawer = document.getElementById("labAdvancedDrawer");
+  document.querySelectorAll("#view-lab > [data-lab-group]").forEach(sec => {
+    if (cat === "all") {
+      sec.style.display = "block";
+      if (advDrawer) advDrawer.open = false;
+    } else if (cat === "advanced") {
+      sec.style.display = sec.dataset.labGroup === "advanced" ? "block" : "none";
+      if (advDrawer) {
+        advDrawer.open = true;
+        advDrawer.querySelectorAll("[data-lab-group]").forEach(sub => { sub.style.display = "block"; });
+      }
+    } else {
+      sec.style.display = sec.dataset.labGroup === cat ? "block" : "none";
+    }
   });
 });
 

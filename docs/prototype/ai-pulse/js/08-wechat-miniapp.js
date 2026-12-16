@@ -1,7 +1,7 @@
 "use strict";
 /* 模块 08：微信小程序专属交互（右上角胶囊菜单 · 太阳码早报长图 · 按事找AI罗盘 · 烂提问改装台 · 黑话3秒动画词典） */
 
-state.jargonTerm = "token";
+state.jargonTerm = "halluc";
 state.badPromptScene = "summary";
 state.pmFlags = { role: true, fmt: true, ban: false };
 state.compassTask = "meeting";

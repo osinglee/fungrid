@@ -68,6 +68,10 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html, body {
   min-height: 100dvh;
   font-family: var(--font-sans);

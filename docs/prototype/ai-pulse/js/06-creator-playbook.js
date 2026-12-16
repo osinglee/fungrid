@@ -75,7 +75,7 @@ function renderMeTab() {
   const totalSavedWorks = state.savedCreations.length + state.savedNotes.length + deployedCnt;
   document.getElementById("labBannerCount").textContent = unlocked;
   document.getElementById("meUnlockedNum").textContent = unlocked;
-  document.getElementById("meLevelBadge").textContent = unlocked >= 6 ? "AI 实战指挥官 Lv.6" : unlocked >= 4 ? "黑盒透视者 Lv.4" : "动手创作官 Lv.2";
+  document.getElementById("meLevelBadge").textContent = unlocked >= 6 ? "实战派 Lv.6" : unlocked >= 4 ? "进阶者 Lv.4" : "创作官 Lv.2";
   document.getElementById("meSubCount").textContent = Object.values(state.vendorSubs).filter(Boolean).length;
   const vCountEl = document.getElementById("meVaultCount");
   if (vCountEl) vCountEl.textContent = totalSavedWorks;

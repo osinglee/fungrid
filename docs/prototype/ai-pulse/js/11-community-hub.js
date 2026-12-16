@@ -3,86 +3,107 @@
  * 核心闭环：刷帖子 -> 点内嵌仓库/作品卡直接进沙箱试跑或预览 -> 评论点赞交流 -> 一键发帖带入仓库或项目卡片
  */
 
-const COMMUNITY_STORAGE_KEY = "fungrid_community_posts_v1";
+const COMMUNITY_STORAGE_KEY = "fungrid_community_posts_v3";
 
 const COMMUNITY_CIRCLES = [
   { id: "all", label: "全部" },
-  { id: "oss", label: "开源试跑" },
-  { id: "showcase", label: "作品秀" },
-  { id: "qa", label: "选型避坑" }
+  { id: "daily", label: "家校" },
+  { id: "campus", label: "办公学习" },
+  { id: "showcase", label: "小工具" },
+  { id: "oss", label: "进阶" }
 ];
 
 const COMMUNITY_GROUPS = [
-  { id: "grp_oss", name: "开源项目实测交流群", members: "1,280 人", topic: "每日拆解高星 GitHub 项目、交流沙箱部署与排错", code: "FUNGRID-OSS" },
-  { id: "grp_build", name: "对话造项目互助圈", members: "864 人", topic: "晒出你的二级域名应用，互相提改版建议与找种子用户", code: "FUNGRID-BUILD" },
-  { id: "grp_model", name: "大模型选型省钱群", members: "2,140 人", topic: "实测各家新模型性价比、缓存配置与 Prompt 模板共享", code: "FUNGRID-LLM" }
+  { id: "grp_teacher", name: "老师与家长 AI 省心群", members: "1,620 人", topic: "每日分享备课出题、期末评语、不吼娃辅导作业的现成小工具", code: "FUNGRID-EDU" },
+  { id: "grp_campus", name: "上班族与学生提效圈", members: "1,390 人", topic: "周报公式、读书报告提纲、期末复习闪卡与免费工具避坑", code: "FUNGRID-WORK" },
+  { id: "grp_oss", name: "进阶开发者开源实测群", members: "980 人", topic: "交流 GitHub 项目沙箱试跑、模型性价比与网页应用魔改", code: "FUNGRID-OSS" }
 ];
 
 const SEED_COMMUNITY_POSTS = [
   {
-    id: "post_mkdn_01",
-    circle: "oss",
-    author: "陈知远",
-    role: "全栈工程师",
-    avatarBg: "#0B5E42",
-    createdAt: "18分钟前",
-    title: "实测微软 MarkItDown：把 12 页采购合同 PDF 洗成 Markdown 只用不到半秒",
-    body: "以前做知识库最烦的就是 PDF 表格转完乱码。刚在「开源试跑」里拉起来试了三个示例文档，带合并条款和表格的合同还原度挺稳。唯一提醒：纯扫描图片版 PDF 还是得加 OCR 或丢给视觉模型。",
-    attach: { type: "repo", refId: "microsoft/markitdown", title: "microsoft/markitdown", sub: "Python · MIT · ⭐ 48.6K · 可云端秒跑" },
-    likes: 46,
+    id: "post_edu_01",
+    circle: "daily",
+    author: "宋清禾",
+    role: "小学五年级班主任",
+    avatarBg: "#0F6A4B",
+    createdAt: "15分钟前",
+    aiAssisted: true,
+    title: "期末给全班 45 个孩子写评语，用自己搭的评语小工具半小时写完了",
+    body: "以前期末最怕写评语千篇一律。昨天在「造项目」里用大白话搭了个小看板，输入每个孩子的两个闪光点和一个小毛病，生成初稿后我再顺一遍细节，家长群里反馈特别暖心！",
+    attach: { type: "project", refId: "p8k4m2xva6q", title: "班级评语与日常记录板", sub: "点开可在线试玩或一键魔改同款" },
+    likes: 64,
     liked: false,
     comments: [
-      { id: "c1", author: "林知夏", time: "10分钟前", text: "刚点上面卡片进沙箱跑了一遍财报表格，确实比自己写 pdfplumber 省心太多！" },
-      { id: "c2", author: "阿木", time: "5分钟前", text: "补充一个踩坑：如果有带公式的学术论文，建议换 MinerU，日常办公文档 MarkItDown 足够了。" }
+      { id: "ce1", author: "赵老师", time: "8分钟前", text: "刚点『魔改同款』改成了初中物理实验评语版，真的不用写代码，太救急了！" },
+      { id: "ce2", author: "悦悦妈", time: "3分钟前", text: "难怪今年看到老师写的评语既有画面感又贴心，善用工具把时间留给孩子真好。" }
     ]
   },
   {
-    id: "post_bu_02",
-    circle: "oss",
-    author: "周小北",
-    role: "自动化玩家",
-    avatarBg: "#C85A1B",
-    createdAt: "2小时前",
-    title: "用 browser-use 自动巡检竞品官网更新，比纯写爬虫抗改版强多了",
-    body: "把目标页面丢进沙箱试跑了一下，它先给页面可点击元素编号再决策，不像传统 XPath 网页一改版就全挂。建议把高频巡检任务切到低价模型跑，复杂页面再切旗舰。",
-    attach: { type: "repo", refId: "browser-use/browser-use", title: "browser-use/browser-use", sub: "Python · Playwright Agent · ⭐ 54.2K" },
-    likes: 31,
+    id: "post_stu_02",
+    circle: "campus",
+    author: "陆星河",
+    role: "大二经济系学生",
+    avatarBg: "#0B7294",
+    createdAt: "42分钟前",
+    aiAssisted: true,
+    title: "把宏观经济学易混概念做成了手机复习闪卡，考前排队都能刷两道",
+    body: "期末背名词解释总串行，干脆让 AI 帮我把每章重点拆成勾选清单小工具，不会的留在未完成里反复刷，室友全在用我发群里的链接。",
+    attach: { type: "project", refId: "p8k4m2xva6q", title: "期末考点随身打卡表", sub: "支持勾选熟练度 · 发宿舍群共享" },
+    likes: 49,
     liked: false,
     comments: [
-      { id: "c3", author: "老K", time: "1小时前", text: "遇到滑块验证码怎么处理？目前还是得人工接管吗？" },
-      { id: "c4", author: "周小北", time: "45分钟前", text: "对，带验证码或强风控登录的站点别硬刚，适合公开信息巡检和内部系统填表。" }
+      { id: "cs1", author: "阿宁", time: "20分钟前", text: "考研政治选择题错题本也能这么搞，谢谢思路！" }
+    ]
+  },
+  {
+    id: "post_fam_03",
+    circle: "daily",
+    author: "许妈妈",
+    role: "三年级小学生家长",
+    avatarBg: "#B45309",
+    createdAt: "2小时前",
+    aiAssisted: false,
+    title: "昨晚辅导鸡兔同笼差点急眼，照着首页的吹口哨抬腿法讲一遍娃秒懂",
+    body: "以前总忍不住列方程XY，孩子越听越懵。照着「认识 AI」家长篇复制那句『不用方程用讲故事引导』去问豆包，还顺便让它出了两道蚂蚁和蜘蛛的变式题，母慈子孝收工。",
+    attach: null,
+    likes: 72,
+    liked: true,
+    comments: [
+      { id: "cf1", author: "浩浩爸", time: "1小时前", text: "同款三年级！今晚回家就用吹口哨抬腿这招试试。" }
     ]
   },
   {
     id: "post_proj_03",
     circle: "showcase",
     author: "林知夏",
-    role: "产品策划",
-    avatarBg: "#0B7294",
+    role: "职场效率控",
+    avatarBg: "#111822",
     createdAt: "昨天",
-    title: "用「造项目」10 分钟搭了个客户预约看板，工作室已经在用了",
-    body: "没写一行代码，先跟 AI 确认好 3 个字段，第二轮补了顶部统计条，直接发成了二级域名发给同事手机上点。大家看看还有哪些状态流转需要补的？",
+    aiAssisted: true,
+    title: "用「造项目」10 分钟搭了个部门预约与跟进看板，小组已经在用了",
+    body: "没写一行代码，先跟 AI 确认好 3 个状态字段，第二轮补了顶部统计数字，生成链接发企业微信群大家手机点开就能改状态。",
     attach: { type: "project", refId: "p8k4m2xva6q", title: "客户预约与订单看板", sub: "p8k4m2xva6q.code.clawdrouter.com · v2 已上线" },
     likes: 58,
-    liked: true,
+    liked: false,
     comments: [
-      { id: "c5", author: "苏糖", time: "19小时前", text: "点进去试了新增预约和切状态很顺手！如果能加一个按客户名搜索框就完美了。" }
+      { id: "c5", author: "苏糖", time: "19小时前", text: "点进去试了新增预约和切状态很顺手！再加个按名字搜索框就更齐了。" }
     ]
   },
   {
-    id: "post_r1_04",
-    circle: "qa",
-    author: "张一鸣同学",
-    role: "独立开发者",
+    id: "post_mkdn_01",
+    circle: "oss",
+    author: "陈知远",
+    role: "进阶开发者",
     avatarBg: "#475467",
-    createdAt: "2天前",
-    title: "避坑分享：别盲目自己私有化部署 671B 满血模型，先看显存账单！",
-    body: "本来想在仓库跑一下 DeepSeek-R1 满血版，结果在分析页一看显存门槛要 670GB+ 直接劝退。小团队或者个人直接用 Qwen4 35B / DeepSeek API + 缓存，一个月才几十块钱，省心太多。",
-    attach: { type: "repo", refId: "deepseek-ai/DeepSeek-R1", title: "deepseek-ai/DeepSeek-R1", sub: "需重型 GPU · 推荐看分析或查 API 价格" },
-    likes: 83,
+    createdAt: "昨天",
+    aiAssisted: false,
+    title: "【进阶开源】实测微软 MarkItDown：把 12 页合同 PDF 洗成干净文本不到半秒",
+    body: "给喜欢折腾知识库的同学分享：在造项目底部的「进阶专区 · 开源试跑」里可以直接体验微软这个工具，带合并表格的文档还原很稳。",
+    attach: { type: "repo", refId: "microsoft/markitdown", title: "microsoft/markitdown", sub: "Python · MIT · ⭐ 48.6K · 进阶沙箱秒跑" },
+    likes: 46,
     liked: false,
     comments: [
-      { id: "c6", author: "白杨", time: "1天前", text: "太真实了，本地 16G Mac 跑个 14B 蒸馏版做离线隐私总结倒是很香。" }
+      { id: "c1", author: "阿木", time: "昨天", text: "日常办公文档转格式确实省心！" }
     ]
   }
 ];
@@ -160,13 +181,12 @@ function renderAttachCardHtml(att, authorName) {
           <svg class="icon icon-xs" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/></svg>
         </span>
         <div style="min-width:0;flex:1;">
-          <span class="cm-attach-tag">在线应用 · 支持魔改</span>
-          <strong>${esc(att.title || "在线应用")}</strong>
-          <span>${esc(att.sub || "点击预览体验")}</span>
+          <strong>${esc(att.title || "在线小工具")}</strong>
+          <span>${esc(att.sub || "在线小工具 · 支持一键改同款")}</span>
         </div>
         <div class="cm-attach-btns">
           <button type="button" class="cm-attach-cta ghost" data-clawd-open-full="${esc(att.refId)}">试玩</button>
-          <button type="button" class="cm-attach-cta" data-remix-project="${esc(att.refId)}" data-remix-title="${esc(att.title || "")}" data-remix-author="${esc(authorName || "社区作者")}">魔改同款</button>
+          <button type="button" class="cm-attach-cta" data-remix-project="${esc(att.refId)}" data-remix-title="${esc(att.title || "")}" data-remix-author="${esc(authorName || "社区作者")}">同款</button>
         </div>
       </div>`;
   }
@@ -215,9 +235,12 @@ function renderCommunityHub() {
                   <strong style="font-size:12.6px;color:var(--ink-1);">${esc(p.author)}</strong>
                   <span style="font-size:10.5px;color:var(--ink-3);">${esc(p.role || "成员")}</span>
                 </div>
-                <span style="font-size:10.5px;color:var(--ink-3);">${esc(p.createdAt)}</span>
+                <span style="font-size:10.5px;color:var(--ink-3);">${esc(p.createdAt)}${p.aiAssisted ? " · AI 辅助生成" : ""}</span>
               </div>
               <span class="cm-circle-pill">${esc(cLabel)}</span>
+              <button type="button" class="cm-more-btn" data-report-post="${esc(p.id)}" title="举报或屏蔽" aria-label="更多操作">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+              </button>
             </div>
             <h3 class="cm-post-title">${esc(p.title)}</h3>
             <p class="cm-post-body">${esc(p.body)}</p>
@@ -284,7 +307,10 @@ function openPostDetailSheet(postId) {
           <span>返回</span>
         </button>
         <span class="cm-sub-title">帖子详情</span>
-        <button class="me-mini-btn ${cur.liked ? "primary" : ""}" data-like-post="${esc(cur.id)}" type="button">${cur.liked ? "♥" : "♡"} ${cur.likes}</button>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="me-mini-btn" data-report-post="${esc(cur.id)}" type="button">举报</button>
+          <button class="me-mini-btn ${cur.liked ? "primary" : ""}" data-like-post="${esc(cur.id)}" type="button">${cur.liked ? "♥" : "♡"} ${cur.likes}</button>
+        </div>
       </header>
 
       <div class="cm-sub-body" id="cmDetailScroller">
@@ -387,9 +413,10 @@ function renderComposePostPage() {
           <div class="cm-editor-label"><span>发布到圈子</span><span>单选</span></div>
           <div class="cm-pill-group">
             ${[
-              { id: "oss", label: "开源试跑" },
-              { id: "showcase", label: "作品秀" },
-              { id: "qa", label: "选型避坑" }
+              { id: "daily", label: "家校" },
+              { id: "campus", label: "办公学习" },
+              { id: "showcase", label: "小工具" },
+              { id: "oss", label: "进阶" }
             ].map(c => `<button type="button" class="cm-pick-pill ${d.circle === c.id ? "active" : ""}" data-draft-circle="${c.id}">${c.label}</button>`).join("")}
           </div>
         </div>
@@ -415,7 +442,7 @@ function openCreatePostSheet(prefill) {
   const initKind = pf.kind || "none";
   const initRef = pf.refId || "";
   state.cmDraft = {
-    circle: initKind === "project" ? "showcase" : "oss",
+    circle: initKind === "project" ? "showcase" : initKind === "repo" ? "oss" : "daily",
     attachType: initKind,
     attachRef: initRef,
     title: initKind === "repo" && initRef ? `实测 ${initRef}：使用感受与避坑记录` : "",
@@ -582,6 +609,10 @@ document.addEventListener("click", e => {
   }
 
   if (e.target.closest("#openCreatePostBtn")) {
+    if (state.loggedIn === false && typeof window.openWechatLoginSheet === "function") {
+      window.openWechatLoginSheet(() => openCreatePostSheet(), "发布社区帖子前需完成微信一键登录，维护真实友好的交流环境。");
+      return;
+    }
     openCreatePostSheet();
     return;
   }
@@ -630,7 +661,7 @@ document.addEventListener("click", e => {
   }
 
   const openPost = e.target.closest("[data-open-post]");
-  if (openPost && !e.target.closest("[data-jump-oss], [data-clawd-open-full], [data-like-post], [data-share-post]")) {
+  if (openPost && !e.target.closest("[data-jump-oss], [data-clawd-open-full], [data-like-post], [data-share-post], [data-report-post]")) {
     openPostDetailSheet(openPost.dataset.openPost);
     return;
   }

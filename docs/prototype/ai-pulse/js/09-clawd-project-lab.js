@@ -48,12 +48,19 @@ const CLAWD_STARTER_PRESETS = {
 
 const STARTER_IDEAS = [
   "班级期末评语批量生成器",
-  "会议纪要与待办整理助手",
-  "冰箱剩菜配菜小工具",
-  "部门下午茶点单小工具",
-  "露营装备打包清单",
-  "客户预约与订单看板"
+  "错题举一反三练习卡",
+  "家长辅导作业启发卡",
+  "打工人周报一键整理器",
+  "期末考点复习闪卡",
+  "部门下午茶拼单小工具"
 ];
+
+const ROLE_STARTER_MAP = {
+  teacher: ["班级期末评语批量生成器", "随堂分层出题小工具", "课堂随机点名与加分板", "家长会签到座位表"],
+  family: ["家长辅导作业启发卡", "家庭体检单通俗解读器", "周末带娃慢游行程表", "孩子每日阅读打卡表"],
+  office: ["打工人周报一键整理器", "部门下午茶拼单小工具", "办公表格公式速查器", "客户预约与订单看板"],
+  student: ["错题举一反三练习卡", "期末考点复习闪卡", "读书报告提纲梳理器", "英语口语随身模拟考官"]
+};
 
 function detectClawdPresetFromText(txt) {
   const t = String(txt || "").toLowerCase();
@@ -226,23 +233,47 @@ function handleUserMessage(text) {
   const p = getActiveProject();
   const t = String(text || "").trim();
   if (!p || !t || state.clawdTyping) return;
-  pushMsg(p, { role: "user", text: t });
-  renderProjectChat();
 
   if (/^(发布|发布上线|上线|发布更新)/.test(t)) {
+    pushMsg(p, { role: "user", text: t });
+    renderProjectChat();
     publishProject(p);
     return;
   }
 
+  // 免费额度拦截：当确认开工或继续改版且额度用尽时提示获取额度
+  const willConsumeQuota = (p.stage === "confirm" && /开始|可以|没问题|好|行|做吧|ok/i.test(t)) || p.stage === "built";
+  if (willConsumeQuota && typeof window.checkAndGateProjectQuota === "function" && !window.checkAndGateProjectQuota()) {
+    return;
+  }
+
+  pushMsg(p, { role: "user", text: t });
+  renderProjectChat();
+
   if (p.stage === "clarify") {
+    const pureLen = t.replace(/[，。！？,.!?\s]/g, "").length;
+    const isTooVague = !/按你的理解/.test(t) && (pureLen <= 4 || /^(做个表|做个工具|弄个页面|写个程序|随便做个|不知道)$/.test(t));
+    if (isTooVague) {
+      aiReply(p, [{
+        role: "ai",
+        kind: "vague",
+        text: `「${t}」稍微有点宽泛，我怕猜错你的意思（本次追问不扣免费次数）。你想做下面哪一种？点一下我直接按它整理：`,
+        options: [
+          "给班级学生记作业与评语的表",
+          "自己每天勾选待办与进度的清单",
+          "多人一起点下午茶算总价的拼单表"
+        ]
+      }], 480);
+      return;
+    }
     if (!/按你的理解/.test(t)) {
       if (/登录|账号/.test(t)) p.spec.push("登录：微信一键登录");
-      if (/团队|同事|朋友|多人|一起|共享/.test(t)) p.spec.push("多人：分享链接后可以一起编辑");
-      if (/客户/.test(t)) p.spec.push("对外：客户打开链接即可查看，无需安装");
-      if (!/登录|账号|团队|同事|朋友|多人|一起|共享|客户/.test(t)) p.spec.push("补充：" + t.slice(0, 24));
+      if (/团队|同事|朋友|多人|一起|共享|班级|家长/.test(t)) p.spec.push("多人：发微信群后大家打开链接就能用");
+      if (/客户/.test(t)) p.spec.push("对外：打开链接即可查看，无需下载安装");
+      if (!/登录|账号|团队|同事|朋友|多人|一起|共享|班级|家长|客户/.test(t)) p.spec.push("补充要求：" + t.slice(0, 24));
     }
     p.stage = "confirm";
-    aiReply(p, [{ role: "ai", text: "明白了。我整理的需求清单如下，确认没问题我就开始做：", kind: "spec" }]);
+    aiReply(p, [{ role: "ai", text: "明白了。我整理的小工具功能清单如下，确认没问题我就开始做：", kind: "spec" }]);
     return;
   }
 
@@ -250,7 +281,7 @@ function handleUserMessage(text) {
     if (/开始|可以|没问题|好|行|做吧|ok/i.test(t)) {
       buildProject(p);
     } else {
-      p.spec.push("补充：" + t.slice(0, 24));
+      p.spec.push("补充要求：" + t.slice(0, 24));
       aiReply(p, [{ role: "ai", text: "已加进清单，现在是这样：", kind: "spec" }]);
     }
     return;
@@ -260,23 +291,35 @@ function handleUserMessage(text) {
   applyChange(p, t);
 }
 
-function buildProject(p) {
+function buildProject(p, simulateFail) {
   const files = CLAWD_STARTER_PRESETS[p.presetKey].files;
   state.clawdTyping = true;
   renderProjectChat();
   setTimeout(() => {
-    pushMsg(p, { role: "ai", text: "开始搭建：", kind: "ops", ops: ["创建项目环境", ...files.map(f => "写入 " + f), "启动预览"] });
+    pushMsg(p, { role: "ai", text: "正在搭建小工具：", kind: "ops", ops: ["准备独立运行环境", ...files.map(f => "生成 " + f), simulateFail ? "连接预览沙箱超时" : "启动在线预览"] });
     renderProjectChat();
     setTimeout(() => {
       state.clawdTyping = false;
+      if (simulateFail) {
+        pushMsg(p, {
+          role: "ai",
+          kind: "error",
+          text: "高峰期云端沙箱响应超时，小工具预览暂未生成。本次未扣除你的免费额度，点下方按钮即可重新生成。"
+        });
+        saveProjects();
+        renderProjectChat();
+        renderProjectList();
+        return;
+      }
       p.stage = "built";
-      p.version = 1;
-      pushMsg(p, { role: "ai", text: "第一版做好了，下面可以直接点一点试用。想改哪里直接告诉我，满意了就发布上线。", kind: "preview", ver: 1 });
+      p.version = Math.max(1, p.version || 1);
+      if (typeof window.consumeProjectQuota === "function") window.consumeProjectQuota();
+      pushMsg(p, { role: "ai", text: "第一版做好了，下面可以直接点一点试用。想改哪里直接打字告诉我，满意了就点发布拿链接。", kind: "preview", ver: p.version });
       saveProjects();
       renderProjectChat();
       renderProjectList();
-    }, 900);
-  }, 500);
+    }, 850);
+  }, 450);
 }
 
 function applyChange(p, t) {
@@ -304,6 +347,7 @@ function applyChange(p, t) {
   }
   aiReply(p, () => {
     p.version += 1;
+    if (typeof window.consumeProjectQuota === "function") window.consumeProjectQuota();
     return [{ role: "ai", text: reply, kind: "preview", ver: p.version }];
   }, 800);
 }
@@ -311,6 +355,10 @@ function applyChange(p, t) {
 function publishProject(p) {
   if (p.stage !== "built") {
     aiReply(p, [{ role: "ai", text: "还没做出第一版，先把需求确认一下，我做好之后再发布。" }]);
+    return;
+  }
+  if (state.loggedIn === false && typeof window.openWechatLoginSheet === "function") {
+    window.openWechatLoginSheet(() => publishProject(p), "发布专属小工具链接需先绑定微信账号，方便你随时回来修改或下线。");
     return;
   }
   state.clawdTyping = true;
@@ -436,7 +484,8 @@ function buildInteractiveMiniAppHtml(sess, isFullscreen) {
       <strong style="font-size:12px;color:var(--ink-1);">${esc(sess.title)}</strong>
       ${topRight}
     </div>
-    ${body}`;
+    ${body}
+    <div class="ai-gen-watermark" style="margin-top:8px;">小工具界面与示例数据由 AI 生成，请核实后用于正式场景</div>`;
 }
 
 /* ================= 渲染：项目列表 ================= */
@@ -444,15 +493,24 @@ function renderProjectList() {
   const list = document.getElementById("pjList");
   const countEl = document.getElementById("pjCount");
   const hints = document.getElementById("pjStarterHints");
-  if (hints && !hints.dataset.ready) {
-    hints.innerHTML = STARTER_IDEAS.map(s => `<button class="pj-hint" type="button" data-pj-idea="${esc(s)}">${esc(s)}</button>`).join("");
-    hints.dataset.ready = "1";
+  if (hints) {
+    const curRole = typeof window.getIntroRole === "function" ? window.getIntroRole() : "teacher";
+    const ideas = ROLE_STARTER_MAP[curRole] || STARTER_IDEAS;
+    hints.innerHTML = ideas.map(s => `<button class="pj-hint" type="button" data-pj-idea="${esc(s)}">${esc(s)}</button>`).join("");
   }
   if (!list) return;
   const sorted = state.projects.slice().sort((a, b) => b.updatedAt - a.updatedAt);
-  if (countEl) countEl.textContent = sorted.length ? `${sorted.length} 个` : "";
+  if (countEl) countEl.textContent = sorted.length ? `${sorted.length} 个` : "0 个";
   if (!sorted.length) {
-    list.innerHTML = `<div class="pj-empty">还没有项目。在上面说一句你想做什么，就会出现在这里。</div>`;
+    list.innerHTML = `
+      <div class="empty-state-card">
+        <strong>还没有做过小工具</strong>
+        <p>不用懂代码，点一下上方灵感词或直接用大白话说需求，10 秒就能做出你的第一个网页小工具。</p>
+        <div class="empty-state-actions">
+          <button class="me-mini-btn primary" type="button" data-pj-quick-start="班级期末评语批量生成器">试做：期末评语小工具</button>
+          <button class="me-mini-btn" type="button" data-pj-quick-start="错题举一反三练习卡">试做：错题练习卡</button>
+        </div>
+      </div>`;
     return;
   }
   list.innerHTML = sorted.map(p => {
@@ -505,8 +563,19 @@ function renderProjectChat() {
     let extra = "";
     if (m.kind === "spec") {
       extra = `<div class="pj-spec">${p.spec.map(s => `<div class="pj-spec-item">${esc(s)}</div>`).join("")}</div>`;
+    } else if (m.kind === "vague") {
+      extra = `<div class="pj-vague-opts">${(m.options || []).map(opt => `<button type="button" class="pj-vague-btn" data-pj-chip="${esc(opt)}">${esc(opt)} ›</button>`).join("")}</div>`;
+    } else if (m.kind === "error") {
+      extra = `
+        <div class="pj-error-box">
+          <div class="pj-error-tag">异常未扣费 · 免费额度已保留</div>
+          <div class="pj-error-actions">
+            <button type="button" class="pj-retry-btn" data-pj-retry="${idx}">↻ 立即重新生成</button>
+            <button type="button" class="pj-retry-ghost" data-pj-chip="按最简单页版本先做出来">简化需求再试</button>
+          </div>
+        </div>`;
     } else if (m.kind === "ops") {
-      extra = `<div class="pj-ops">${(m.ops || []).map(o => `<span>✓ ${esc(o)}</span>`).join("")}</div>`;
+      extra = `<div class="pj-ops">${(m.ops || []).map(o => `<span>${/超时/.test(o) ? "✕" : "✓"} ${esc(o)}</span>`).join("")}</div>`;
     } else if (m.kind === "preview") {
       extra = idx === latestPreviewIdx
         ? `<div class="pj-preview">
@@ -677,6 +746,24 @@ document.addEventListener("click", e => {
   if (ideaBtn) {
     const inp = document.getElementById("pjStarterInput");
     if (inp) { inp.value = "做一个" + ideaBtn.dataset.pjIdea; inp.focus(); }
+    return;
+  }
+  const quickStartBtn = e.target.closest("[data-pj-quick-start]");
+  if (quickStartBtn) {
+    startProjectFromIdea("做一个" + quickStartBtn.dataset.pjQuickStart);
+    return;
+  }
+  const retryBtn = e.target.closest("[data-pj-retry]");
+  if (retryBtn) {
+    const curProj = getActiveProject();
+    if (curProj && !state.clawdTyping) {
+      const errIdx = Number(retryBtn.dataset.pjRetry);
+      if (!Number.isNaN(errIdx) && curProj.messages[errIdx]) {
+        curProj.messages[errIdx].text = "已收到重试指令，正在为你重新分配空闲沙箱...";
+        curProj.messages[errIdx].kind = "text";
+      }
+      buildProject(curProj, false);
+    }
     return;
   }
   const openBtn = e.target.closest("[data-pj-open]");
