@@ -49,6 +49,7 @@ function switchTab(tabId) {
     return;
   }
   if (state.labOpen) closeLab();
+  if (typeof closeNewsDetailPage === "function") closeNewsDetailPage();
   state.activeTab = tabId;
   document.querySelectorAll(".tab-view").forEach(v => v.classList.toggle("active", v.id === "view-" + tabId));
   document.querySelectorAll(".bottom-nav .nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
@@ -544,24 +545,10 @@ document.addEventListener("click", e => {
   if (newsTrigger && !e.target.closest("[data-toggle-save], [data-jump-oss], [data-open-model]")) {
     const item = ACTIVE_NEWS_FEED.find(n => n.id === newsTrigger.dataset.openNews);
     if (!item) return;
-    const isSaved = state.bookmarks.has(item.id);
-    const summary = typeof getNewsSummary === "function" ? getNewsSummary(item) : "";
-    const hasModel = item.relModelId && getModelById(item.relModelId);
-    const isGithubRepo = item.sourceName === "GitHub" && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(item.title || "");
-    openSheet(`
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-        <span style="font-size:11px;font-weight:650;color:var(--ink-3);">${esc(item.vendor)}${item.lang === "en" ? " · 英文原文" : ""}</span>
-        <button class="mini-tag ${isSaved ? "active" : ""}" data-toggle-save="${esc(item.id)}" type="button">${isSaved ? "★ 已收藏" : "☆ 收藏"}</button>
-      </div>
-      <h3 style="font-size:16px;margin-top:8px;line-height:1.4;">${esc(item.title)}</h3>
-      ${summary ? `<p style="font-size:13px;color:var(--ink-2);line-height:1.6;margin-top:8px;">${esc(summary)}</p>` : ""}
-      ${item.impact ? `<div class="detail-block"><h4>为什么值得关注</h4><p>${esc(item.impact)}</p></div>` : ""}
-      <div style="display:grid;grid-template-columns:${(hasModel || isGithubRepo) ? "1fr 1fr" : "1fr"};gap:8px;margin-top:12px;">
-        ${item.link ? `<button class="btn-block" style="margin-top:0;" type="button" data-wx-copy-link="${esc(item.link)}">复制原文链接</button>` : ""}
-        ${isGithubRepo ? `<button class="btn-block" style="margin-top:0;background:var(--emerald)" type="button" data-jump-oss="${esc(item.title)}">⚡ 试跑与分析仓库</button>` : ""}
-        ${hasModel ? `<button class="btn-block" style="margin-top:0;background:var(--emerald)" type="button" data-open-model="${esc(item.relModelId)}">${esc(item.relModelText || "查看模型参数")}</button>` : ""}
-      </div>
-    `);
+    if (typeof openNewsDetailPage === "function") {
+      openNewsDetailPage(item.id);
+      return;
+    }
     return;
   }
 
